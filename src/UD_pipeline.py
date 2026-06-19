@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import ssl
 import argparse
 import concurrent.futures
 import csv
@@ -26,9 +27,9 @@ MIN_SENTENCE_LENGTH = 3
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PROJECT_DIR = Path(__file__).resolve().parent
-DEFAULT_JSON_DIR = REPO_ROOT / "revalida_pdf_extractor" / "data" / "outputs" / "json_tests"
+DEFAULT_JSON_DIR = REPO_ROOT / "data" / "outputs" / "conllu"
 DEFAULT_OUTPUT_DIR = PROJECT_DIR / "outputs"
-DEFAULT_LEGACY_TXT_DIR = REPO_ROOT / "analise_ling_revalida" / "Frases_prova_ano(txt)"
+DEFAULT_LEGACY_TXT_DIR = REPO_ROOT / "revalida_analise_ling" / "Frases_prova_ano(txt)"
 DEFAULT_UDPIPE_MODEL = "portuguese-porttinari-ud-2.17-251125"
 DEFAULT_UDPIPE_SERVER = "https://lindat.mff.cuni.cz/services/udpipe/api"
 DEFAULT_REQUEST_RETRIES = 4
@@ -36,7 +37,6 @@ DEFAULT_REQUEST_RETRIES = 4
 
 class PipelineError(RuntimeError):
     """Raised when the extraction or annotation pipeline cannot continue."""
-
 
 @dataclass(frozen=True)
 class QuestionRecord:
@@ -46,7 +46,7 @@ class QuestionRecord:
     statement_raw: str
     statement_normalized: str
 
-
+#conteiner que guarda info de cada frase individual extraida das questões
 @dataclass(frozen=True)
 class SentenceRecord:
     year: int
@@ -57,7 +57,7 @@ class SentenceRecord:
     text_raw: str
     text_clean: str
 
-
+#função permite que script receba parâmetros diretamente do terminal(???)
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
@@ -83,7 +83,7 @@ def parse_args() -> argparse.Namespace:
     )
     return parser.parse_args()
 
-
+#retorna texto normalizado(limpo)
 def normalize_statement(text: str) -> str:
     text = re.sub(r"\[image_box\]|image_box", " ", text, flags=re.IGNORECASE)
     text = text.replace("\n", " ")
@@ -126,14 +126,19 @@ def load_question_records(
         for fallback_number, question in enumerate(questions, start=1):
             question_number = int(question.get("question_number") or fallback_number)
             statement = str(question.get("enunciado") or "").strip()
-            if not statement:
-                raise PipelineError(f"{year}.json question {question_number} has an empty 'enunciado'.")
+            alternativas = [str(question.get(alt) or "").strip() for alt in ["A", "B", "C", "D"]]
+            alternativas_texto = " ".join([f"{alt.upper()}: {text}" for alt, text, in zip("ABCD", alternativas) if text])
 
-            normalized = normalize_statement(statement)
+            full_text = f"{statement}\n" + "\n".join([alt for alt in alternativas if alt])
+
+            if not full_text.strip():
+                raise PipelineError(f"{year}.json question {question_number} is empty.")
+
+            normalized = normalize_statement(full_text)
             if not normalized:
                 raise PipelineError(f"{year}.json question {question_number} is empty after normalization.")
 
-            question_id = f"revalida-{year}-q{question_number:03d}"
+            question_id = f"revalida_{year}_q{question_number:03d}"
             year_questions.append(
                 QuestionRecord(
                     year=year,
@@ -171,6 +176,11 @@ def write_metadata(records_by_year: dict[int, list[SentenceRecord]], metadata_di
 
 
 def call_udpipe_online(text: str, model: str, server: str, parse: bool, retries: int) -> str:
+    
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+
     params = {
         "model": model,
         "tokenizer": "",
@@ -188,7 +198,7 @@ def call_udpipe_online(text: str, model: str, server: str, parse: bool, retries:
     last_error: Exception | None = None
     for attempt in range(max(1, retries)):
         try:
-            with urllib.request.urlopen(request, timeout=120) as response:
+            with urllib.request.urlopen(request, timeout=120, context=ctx) as response:
                 payload = json.loads(response.read().decode("utf-8"))
             break
         except (
