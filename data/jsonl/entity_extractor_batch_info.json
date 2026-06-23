@@ -1,0 +1,40 @@
+{
+  "id": "batch_6a3abafece7c8190a600c2bc4f96eff5",
+  "completion_window": "24h",
+  "created_at": 1782233854,
+  "endpoint": "/v1/chat/completions",
+  "input_file_id": "file-JjgxzsHsjpshzVAF93X4mS",
+  "object": "batch",
+  "status": "completed",
+  "cancelled_at": null,
+  "cancelling_at": null,
+  "completed_at": 1782234024,
+  "error_file_id": null,
+  "errors": null,
+  "expired_at": null,
+  "expires_at": 1782320254,
+  "failed_at": null,
+  "finalizing_at": 1782234022,
+  "in_progress_at": 1782233916,
+  "metadata": {
+    "description": "revalida-entity-extractor"
+  },
+  "model": "gpt-4.1-2025-04-14",
+  "output_file_id": "file-42wmPUyAx73pGtLZT3RmdL",
+  "request_counts": {
+    "completed": 23,
+    "failed": 0,
+    "total": 23
+  },
+  "usage": {
+    "input_tokens": 31494,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 40867,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 72361
+  }
+}
