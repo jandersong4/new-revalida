@@ -1,0 +1,40 @@
+{
+  "id": "batch_6a404d1477748190b704088310e6f840",
+  "completion_window": "24h",
+  "created_at": 1782598932,
+  "endpoint": "/v1/chat/completions",
+  "input_file_id": "file-TUou1c9SNo5PhgN4kYieCr",
+  "object": "batch",
+  "status": "completed",
+  "cancelled_at": null,
+  "cancelling_at": null,
+  "completed_at": 1782599517,
+  "error_file_id": null,
+  "errors": null,
+  "expired_at": null,
+  "expires_at": 1782685332,
+  "failed_at": null,
+  "finalizing_at": 1782599338,
+  "in_progress_at": 1782598996,
+  "metadata": {
+    "description": "ciia-factorial-qa-part-001"
+  },
+  "model": "gpt-4.1-2025-04-14",
+  "output_file_id": "file-P6q6WZsQxbT3SzdwpZUgtM",
+  "request_counts": {
+    "completed": 2788,
+    "failed": 0,
+    "total": 2788
+  },
+  "usage": {
+    "input_tokens": 1353869,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 743687,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 2097556
+  }
+}

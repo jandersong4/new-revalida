@@ -14,7 +14,7 @@ As categorias possíveis são:
 
 3. [Concepts/Ideas]
    Conceitos temporais, quantitativos, classificatórios ou contextuais.
-   Exemplos: 12 semanas, G2P1, IMC 35, risco obstétrico, tempo de evolução, paciente (mulher, gestante, Primigesta, etc).
+   Exemplos: 12 semanas, G2P1, IMC 35, risco obstétrico, tempo de evolução, paciente (mulher, gestante, Primigesta, etc). Não deve incluir localidades como por exemplo "Unidade Básica de Saúde", "Maternidade" e localizações parecidas.
 
 4. [Disorders]
    Doenças, síndromes, sinais, sintomas e achados clínicos.
@@ -34,16 +34,10 @@ ATENÇÃO:
 - Não adicione informações ao texto nem invente novas entidades.
 - Lembre-se de categorizar paciente (mulher, gestante, Primigesta, etc) de forma correta
 - O placeholder deve possuir índice único, por exemplo, não pode haver dois [Concepts/Ideas#3]. O correto serial algo como [Concepts/Ideas#3] e [Concepts/Ideas#4].
+- Locais e serviços de saúde (ambulatório, pronto atendimento, UTI, maternidade) não devem ser anotados
 
 Aqui temos um exemplo de categorização para uma questão:
 
-Questão original:
-"Mulher multípara, com gestação de 34 semanas e um dia, chega à maternidade com queixa de dor em cólica e endurecimento do abdome. Ao exame: presença de contrações uterinas frequentes (uma a cada cinco minutos), colo uterino com 50% de esvaecimento e 1 cm de dilatação, vitalidade fetal preservada. A conduta correta a ser adotada para a paciente é"
-
-Questão categorizada:
-"[Concepts/Ideas], com [Concepts/Ideas], chega à maternidade com queixa de [Disorders] e [Disorders]. Ao [Procedures]: presença de [Disorders] ([Concepts/Ideas]), [Anatomy] com [Concepts/Ideas] de [Disorders] e [Concepts/Ideas] de [Disorders], [Disorders]. A conduta correta a ser adotada para a paciente é "
-
-Outro exemplo seria:
 Questão original:
 "Mulher com 36 anos de idade, secundigesta, na 27.ª semana de gestação, está realizando pré-natal em UnidadeBásica de Saúde. Relata que sua primeira gestação transcorreu de forma tranquila e que seu filho nasceu bem, departo vaginal, pesando 4.200 gramas. Ao exame físico, nota-se pressão arterial = 120 x 80 mmHg, ausência deedemas. Ao exame obstétrico: altura uterina = 28 cm, batimentos cardíacos fetais = 144 bpm, movimentação fetalpresente. Realizou glicemia de jejum na primeira consulta com resultado de 83 mg/dL. Em relação ao rastreamento dodiabetes gestacional, é indicado para esta gestante:"
 

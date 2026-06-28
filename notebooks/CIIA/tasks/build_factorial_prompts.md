@@ -23,7 +23,7 @@ Para a análise fatorial precisamos gerar todas as combinações possíveis para
 Sendo que quando a categoria estiver presente marcamos 1 e quanto estiver ausente marcamos 0. A posição do vetor representa a lista informada acima. 1 = Anatomy, 2=Chemical/Drugs, 3=Concepts/Ideas, etc
 
 2 - Obtendo questões
-Você deve acessar o arquivo `categorized_questions` presente na pasta `data`. Leia esse arquivo, ele contém cada uma das questões.
+Você deve acessar o arquivo `categorized_questions` presente na pasta `data/ciia`. Leia esse arquivo, ele contém cada uma das questões.
 
 3 - Gerando uma questão com uma combinação específica
 Nesse csv temos a coluna `categorized_questions`. Nessa coluna temos um json com a seguinte estrutura:

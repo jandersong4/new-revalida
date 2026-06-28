@@ -67,7 +67,7 @@ Crie uma celula na qual o codigo ficará consultando a requisição em batch at�
 
 4 - criando csv com a resposta final
 crie um csv com a coluna question_id e outra chamada categorized_question. Nesse csv vc armazenará o id da questão e fornecido anteriormente e o json final retornado pelo gpt. Futuramente vou fazer um parsing desse json e usa-lo para minhas tarefas futuras.
-Salve esse csv na pasta data com o nome "categorized_questions.csv" na pasta data. Salve também uma versão em xlsx.
+Salve esse csv na pasta `data/ciia` com o nome "categorized_questions.csv". Salve também uma versão em xlsx na mesma pasta.
 
 # Resultado final esperado:
 
