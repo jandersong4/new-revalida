@@ -1,0 +1,16 @@
+[
+  {
+    "part_index": 1,
+    "jsonl_path": "/home/janderson/Documentos/new-revalida/data/jsonl/question_answering_batches_sabia_4/question_answering_part_001.jsonl",
+    "batch_info_path": "/home/janderson/Documentos/new-revalida/data/jsonl/question_answering_batches_sabia_4/question_answering_part_001_batch_info.json",
+    "output_path": "/home/janderson/Documentos/new-revalida/data/jsonl/question_answering_batches_sabia_4/question_answering_part_001_7050a12a-b9d9-4994-bd53-c66bb7b15116_output.jsonl",
+    "error_path": "/home/janderson/Documentos/new-revalida/data/jsonl/question_answering_batches_sabia_4/question_answering_part_001_7050a12a-b9d9-4994-bd53-c66bb7b15116_errors.jsonl",
+    "request_count": 2344,
+    "batch_id": "7050a12a-b9d9-4994-bd53-c66bb7b15116",
+    "input_file_id": "1125b166-4333-4e22-b05f-68d02adb17fe",
+    "status": "completed",
+    "created_at": "2026-06-30T02:09:58.608398+00:00",
+    "downloaded_at": "2026-06-30T02:25:14.796906+00:00",
+    "last_checked_at": "2026-06-30T02:25:08.853038+00:00"
+  }
+]

@@ -839,14 +839,19 @@ class Maritaca_llm(LLM):
     def send_single_api_request(self, model_identifier: str, userPrompt: str, temperature: int):
         model_name = self._normalize_model_identifier(model_identifier)
 
-        response = self.client.responses.create(
+        response = self.client.chat.completions.create(
             model=model_name,
-            input=userPrompt,
+            messages=[
+                {
+                    "role": "user",
+                    "content": userPrompt,
+                }
+            ],
             temperature=temperature,
-            max_output_tokens=8000,
+            max_tokens=8000,
         )
 
-        return response.output[0].content[0].text
+        return response.choices[0].message.content
 
     def send_batch_api_request(
         self,

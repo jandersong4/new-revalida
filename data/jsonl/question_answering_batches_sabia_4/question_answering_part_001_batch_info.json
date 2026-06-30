@@ -1,0 +1,33 @@
+{
+  "id": "7050a12a-b9d9-4994-bd53-c66bb7b15116",
+  "completion_window": "24h",
+  "created_at": 1782785398,
+  "endpoint": "/v1/chat/completions",
+  "input_file_id": "1125b166-4333-4e22-b05f-68d02adb17fe",
+  "object": "batch",
+  "status": "completed",
+  "cancelled_at": null,
+  "cancelling_at": null,
+  "completed_at": 1782786270,
+  "error_file_id": null,
+  "errors": [],
+  "expired_at": null,
+  "expires_at": 1782871796,
+  "failed_at": null,
+  "finalizing_at": 1782786270,
+  "in_progress_at": 1782785401,
+  "metadata": {
+    "description": "ciia-factorial-qa-maritaca-sabia_4-part-001"
+  },
+  "model": null,
+  "output_file_id": "0014749b-06bc-40f9-8e92-6df5394088ed",
+  "request_counts": {
+    "completed": 2344,
+    "failed": 0,
+    "total": 2344
+  },
+  "usage": null,
+  "errors_summary": null,
+  "created_by_email": null,
+  "file_owner_email": null
+}
