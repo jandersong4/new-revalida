@@ -27,7 +27,7 @@ MIN_SENTENCE_LENGTH = 3
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PROJECT_DIR = Path(__file__).resolve().parent
-DEFAULT_JSON_DIR = REPO_ROOT / "data" / "outputs" / "conllu"
+DEFAULT_JSON_DIR = REPO_ROOT / "data" / "json-questions"
 DEFAULT_OUTPUT_DIR = PROJECT_DIR / "outputs"
 DEFAULT_LEGACY_TXT_DIR = REPO_ROOT / "revalida_analise_ling" / "Frases_prova_ano(txt)"
 DEFAULT_UDPIPE_MODEL = "portuguese-porttinari-ud-2.17-251125"
@@ -126,8 +126,8 @@ def load_question_records(
         for fallback_number, question in enumerate(questions, start=1):
             question_number = int(question.get("question_number") or fallback_number)
             statement = str(question.get("enunciado") or "").strip()
-            alternativas = [str(question.get(alt) or "").strip() for alt in ["A", "B", "C", "D"]]
-            alternativas_texto = " ".join([f"{alt.upper()}: {text}" for alt, text, in zip("ABCD", alternativas) if text])
+            alternativas = [str(question.get(alt) or "").strip() for alt in ["A", "B", "C", "D", "E"]]
+            #alternativas_texto = " ".join([f"{alt.upper()}: {text}" for alt, text, in zip("ABCDE", alternativas) if text])  # UNUSED
 
             full_text = f"{statement}\n" + "\n".join([alt for alt in alternativas if alt])
 
