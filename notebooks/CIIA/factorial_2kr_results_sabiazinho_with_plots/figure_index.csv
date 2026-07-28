@@ -1,0 +1,7 @@
+model_name,figure_type,path
+sabiazinho-4,main_effects_ci,figures/sabiazinho-4/01_main_effects_ci.png
+sabiazinho-4,second_order_interactions_ci,figures/sabiazinho-4/02_second_order_interactions_ci.png
+sabiazinho-4,top_effects_all_orders_ci,figures/sabiazinho-4/03_top_effects_all_orders_ci.png
+sabiazinho-4,variation_allocation_top_effects,figures/sabiazinho-4/04_variation_allocation_top_effects.png
+sabiazinho-4,variation_by_order,figures/sabiazinho-4/05_variation_by_order.png
+sabiazinho-4,bootstrap_accuracy_by_configuration,figures/sabiazinho-4/06_bootstrap_accuracy_by_configuration.png

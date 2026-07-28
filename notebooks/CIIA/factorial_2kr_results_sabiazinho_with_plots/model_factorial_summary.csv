@@ -1,0 +1,2 @@
+model_name,n_valid_questions,n_factorial_combinations,replications,q0,q0_ci_low,q0_ci_high,q0_distribution,SSY,SS0,SST,SSE,MSE,df_error,residual_variance_percent,confidence_level
+sabiazinho-4,17,32,300,0.6846875,0.6829339909546303,0.6864410090453698,z-distribution,4726.723183391004,4500.4509375,226.27224589100388,104.38880046136143,0.010910200717115534,9568,46.134160223806624,0.9
