@@ -16,7 +16,10 @@ def find_matches(csv_reader, has_E: bool, keywords: list[str], word_counts: list
             e, *tail = tail
         else:
             e = ""
-        _, _, _, _, question_id, _ = tail
+        _, _, _, correct_option, question_id, _ = tail
+
+        if correct_option not in ["A", "B", "C", "D", "E"]:
+            continue  # pula questão anulada
 
         question = " ".join([enunciado, a, b, c, d, e])
         words = tokenize(question)
