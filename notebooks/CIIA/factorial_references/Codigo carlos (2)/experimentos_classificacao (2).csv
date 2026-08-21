@@ -1,9 +1,0 @@
-Classificador,Dados,Preprocessamento,Acuracia
-SVM,10000,Sem,50
-Redes Neurais,10000,Sem,55
-SVM,100000,Sem,60
-Redes Neurais,100000,Sem,70
-SVM,10000,Com,65
-Redes Neurais,10000,Com,75
-SVM,100000,Com,80
-Redes Neurais,100000,Com,90

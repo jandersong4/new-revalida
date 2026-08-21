@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 from openpyxl import Workbook
 
-from grade_entities import (
+from scripts.grade_entities import (
     PreparedQuestion, BaseWorkbook, _marked_context, load_questions,
     response_format, validate_batch_results,
 )
