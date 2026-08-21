@@ -157,8 +157,24 @@
 11	paciente	paciente	NOUN	_	Number=Sing	9	obj	_	_
 12	para	para	ADP	_	_	13	case	_	_
 13	exame	exame	NOUN	_	Gender=Masc|Number=Sing	9	obl	_	_
-14	ginecológico	ginecológico	ADJ	_	Gender=Masc|Number=Sing	13	amod	_	SpaceAfter=No
-15	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+14	ginecológico.	ginecológico.	ADJ	_	Gender=Masc|Number=Sing	13	amod	_	_
+
+# sent_id = revalida_2012_q001-s09
+# text = prescrever antiespasmódico via oral e solicitar ultrassonografia e radiografia simples de vias urinárias.
+1	prescrever	prescrever	VERB	_	VerbForm=Inf	0	root	_	_
+2	antiespasmódico	antiespasmódico	NOUN	_	Gender=Masc|Number=Sing	1	obj	_	_
+3	via	via	ADP	_	_	4	case	_	_
+4	oral	oral	ADJ	_	Number=Sing	1	obl	_	_
+5	e	e	CCONJ	_	_	6	cc	_	_
+6	solicitar	solicitar	VERB	_	VerbForm=Inf	1	conj	_	_
+7	ultrassonografia	ultrassonografia	NOUN	_	Gender=Fem|Number=Sing	6	obj	_	_
+8	e	e	CCONJ	_	_	9	cc	_	_
+9	radiografia	radiografia	NOUN	_	Gender=Fem|Number=Sing	7	conj	_	_
+10	simples	simples	ADJ	_	Number=Sing	9	amod	_	_
+11	de	de	ADP	_	_	12	case	_	_
+12	vias	via	NOUN	_	Gender=Fem|Number=Plur	9	nmod	_	_
+13	urinárias	urinário	ADJ	_	Gender=Fem|Number=Plur	12	amod	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -388,7 +404,52 @@
 30	de	de	ADP	_	_	32	case	_	_
 31	cada	cada	DET	_	Number=Sing|PronType=Ind	32	det	_	_
 32	microárea	microárea	NOUN	_	Gender=Fem|Number=Sing	29	nmod	_	SpaceAfter=No
-33	.	.	PUNCT	_	_	7	punct	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	7	punct	_	_
+
+# sent_id = revalida_2012_q002-s08
+# text = A definição acerca dos territórios e da população sob responsabilidade de cada equipe da Estratégia da Saúde da Família depende do diagnóstico de vulnerabilidade feito pelo médico.
+1	A	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	2	det	_	_
+2	definição	definição	NOUN	_	Gender=Fem|Number=Sing	25	nsubj	_	_
+3	acerca	acerca	ADV	_	_	2	advmod	_	_
+4-5	dos	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	6	case	_	_
+5	os	o	DET	_	Definite=Def|Gender=Masc|Number=Plur|PronType=Art	6	det	_	_
+6	territórios	território	NOUN	_	Gender=Masc|Number=Plur	3	obl	_	_
+7	e	e	CCONJ	_	_	10	cc	_	_
+8-9	da	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	10	case	_	_
+9	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	10	det	_	_
+10	população	população	NOUN	_	Gender=Fem|Number=Sing	6	conj	_	_
+11	sob	sob	ADP	_	_	12	case	_	_
+12	responsabilidade	responsabilidade	NOUN	_	Gender=Fem|Number=Sing	2	nmod	_	_
+13	de	de	ADP	_	_	15	case	_	_
+14	cada	cada	DET	_	Number=Sing|PronType=Ind	15	det	_	_
+15	equipe	equipe	NOUN	_	Gender=Fem|Number=Sing	12	nmod	_	_
+16-17	da	_	_	_	_	_	_	_	_
+16	de	de	ADP	_	_	18	case	_	_
+17	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	18	det	_	_
+18	Estratégia	Estratégia	PROPN	_	_	15	nmod	_	_
+19-20	da	_	_	_	_	_	_	_	_
+19	de	de	ADP	_	_	21	case	_	_
+20	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	21	det	_	_
+21	Saúde	Saúde	PROPN	_	_	18	flat:name	_	_
+22-23	da	_	_	_	_	_	_	_	_
+22	de	de	ADP	_	_	24	case	_	_
+23	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	24	det	_	_
+24	Família	Família	PROPN	_	_	18	flat:name	_	_
+25	depende	depender	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
+26-27	do	_	_	_	_	_	_	_	_
+26	de	de	ADP	_	_	28	case	_	_
+27	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	28	det	_	_
+28	diagnóstico	diagnóstico	NOUN	_	Gender=Masc|Number=Sing	25	obl	_	_
+29	de	de	ADP	_	_	30	case	_	_
+30	vulnerabilidade	vulnerabilidade	NOUN	_	Gender=Fem|Number=Sing	28	nmod	_	_
+31	feito	fazer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	28	acl	_	_
+32-33	pelo	_	_	_	_	_	_	_	_
+32	por	por	ADP	_	_	34	case	_	_
+33	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	34	det	_	_
+34	médico	médico	NOUN	_	Gender=Masc|Number=Sing	31	obl:agent	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	25	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -681,6 +742,22 @@
 8	,	,	PUNCT	_	_	10	punct	_	_
 9	com	com	ADP	_	_	10	case	_	_
 10	necessidade	necessidade	NOUN	_	Gender=Fem|Number=Sing	4	nmod	_	_
+11	de	de	ADP	_	_	12	case	_	_
+12	isolamento	isolamento	NOUN	_	Gender=Masc|Number=Sing	10	nmod	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q003-s12
+# text = meningite tuberculosa; tratamento hospitalar com antibioticoterapia e com necessidade de isolamento.
+1	meningite	meningite	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	tuberculosa	tuberculoso	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	SpaceAfter=No
+3	;	;	PUNCT	_	_	4	punct	_	_
+4	tratamento	tratamento	NOUN	_	Gender=Masc|Number=Sing	1	conj	_	_
+5	hospitalar	hospitalar	ADJ	_	Number=Sing	4	amod	_	_
+6	com	com	ADP	_	_	7	case	_	_
+7	antibioticoterapia	antibioticoterapia	NOUN	_	Gender=Fem|Number=Sing	4	nmod	_	_
+8	e	e	CCONJ	_	_	10	cc	_	_
+9	com	com	ADP	_	_	10	case	_	_
+10	necessidade	necessidade	NOUN	_	Gender=Fem|Number=Sing	7	conj	_	_
 11	de	de	ADP	_	_	12	case	_	_
 12	isolamento	isolamento	NOUN	_	Gender=Masc|Number=Sing	10	nmod	_	SpaceAfter=No
 13	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
@@ -1032,8 +1109,24 @@
 10	dias	dia	NOUN	_	Gender=Masc|Number=Plur	7	obl	_	_
 11	para	para	ADP	_	_	13	case	_	_
 12	nova	novo	ADJ	_	Gender=Fem|Number=Sing	13	amod	_	_
-13	avaliação	avaliação	NOUN	_	Gender=Fem|Number=Sing	7	obl	_	SpaceAfter=No
-14	.	.	PUNCT	_	_	5	punct	_	SpaceAfter=No
+13	avaliação.	avaliação.	NOUN	_	Gender=Fem|Number=Sing	7	obl	_	_
+
+# sent_id = revalida_2012_q004-s13
+# text = a gestante está assintomática, fato que não indica reposição de hormônio tiroidiano.
+1	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	2	det	_	_
+2	gestante	gestante	NOUN	_	Number=Sing	4	nsubj	_	_
+3	está	estar	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	4	cop	_	_
+4	assintomática	assintomático	ADJ	_	Gender=Fem|Number=Sing	0	root	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	6	punct	_	_
+6	fato	fato	NOUN	_	Gender=Masc|Number=Sing	4	appos	_	_
+7	que	que	PRON	_	PronType=Rel	9	nsubj	_	_
+8	não	não	ADV	_	_	9	advmod	_	_
+9	indica	indicar	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	6	acl:relcl	_	_
+10	reposição	reposição	NOUN	_	Gender=Fem|Number=Sing	9	obj	_	_
+11	de	de	ADP	_	_	12	case	_	_
+12	hormônio	hormônio	NOUN	_	Gender=Masc|Number=Sing	10	nmod	_	_
+13	tiroidiano	tiroidiano	ADJ	_	Gender=Masc|Number=Sing	12	amod	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	4	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -1180,6 +1273,13 @@
 1	Síndrome	síndrome	NOUN	_	Gender=Masc|Number=Sing	0	root	_	_
 2	de	de	ADP	_	_	3	case	_	_
 3	Brown-Séquard	Brown-séQuard	PROPN	_	_	1	nmod	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q005-s09
+# text = Hipertensão intracraniana associada.
+1	Hipertensão	hipertensão	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	intracraniana	intracraniano	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	_
+3	associada	associado	ADJ	_	Gender=Fem|Number=Sing|VerbForm=Part	1	amod	_	SpaceAfter=No
 4	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
@@ -1387,7 +1487,32 @@
 14	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	15	det	_	_
 15	bem-estar	bem-estar	NOUN	_	Gender=Masc|Number=Sing	12	nmod	_	_
 16	fetal	fetal	ADJ	_	Number=Sing	15	amod	_	SpaceAfter=No
-17	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q006-s09
+# text = Placenta prévia; realizar internação para monitorização do sangramento e solicitar ultrassonografia para avaliação do bem-estar fetal.
+1	Placenta	placenta	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	prévia	prévio	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	SpaceAfter=No
+3	;	;	PUNCT	_	_	4	punct	_	_
+4	realizar	realizar	VERB	_	VerbForm=Inf	1	conj	_	_
+5	internação	internação	NOUN	_	Gender=Fem|Number=Sing	4	obj	_	_
+6	para	para	ADP	_	_	7	case	_	_
+7	monitorização	monitorização	NOUN	_	Gender=Fem|Number=Sing	5	nmod	_	_
+8-9	do	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	10	case	_	_
+9	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	10	det	_	_
+10	sangramento	sangramento	NOUN	_	Gender=Masc|Number=Sing	7	nmod	_	_
+11	e	e	CCONJ	_	_	12	cc	_	_
+12	solicitar	solicitar	VERB	_	VerbForm=Inf	4	conj	_	_
+13	ultrassonografia	ultrassonografia	NOUN	_	Gender=Fem|Number=Sing	12	obj	_	_
+14	para	para	ADP	_	_	15	case	_	_
+15	avaliação	avaliação	NOUN	_	Gender=Fem|Number=Sing	12	obl	_	_
+16-17	do	_	_	_	_	_	_	_	_
+16	de	de	ADP	_	_	18	case	_	_
+17	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	18	det	_	_
+18	bem-estar	bem-estar	NOUN	_	Gender=Masc|Number=Sing	15	nmod	_	_
+19	fetal	fetal	ADJ	_	Number=Sing	18	amod	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -1745,7 +1870,14 @@
 # text = isquemia mesentérica.
 1	isquemia	isquemia	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
 2	mesentérica	mesentérico	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	SpaceAfter=No
-3	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+3	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q007-s13
+# text = úlcera gástrica perfurada.
+1	úlcera	úlcera	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	gástrica	gástrico	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	_
+3	perfurada	perfurado	ADJ	_	Gender=Fem|Number=Sing|VerbForm=Part	1	amod	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -1989,6 +2121,34 @@
 19	incidências	incidência	NOUN	_	Gender=Fem|Number=Plur	16	nmod	_	_
 20	de	de	ADP	_	_	21	case	_	_
 21	problemas	problema	NOUN	_	Gender=Masc|Number=Plur	19	nmod	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q008-s10
+# text = Identificação da situação comunitária; determinação da fração total de exposição; determinação das taxas de risco populacionais.
+1	Identificação	identificação	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2-3	da	_	_	_	_	_	_	_	_
+2	de	de	ADP	_	_	4	case	_	_
+3	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	4	det	_	_
+4	situação	situação	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	_
+5	comunitária	comunitário	ADJ	_	Gender=Fem|Number=Sing	4	amod	_	SpaceAfter=No
+6	;	;	PUNCT	_	_	7	punct	_	_
+7	determinação	determinação	NOUN	_	Gender=Fem|Number=Sing	1	conj	_	_
+8-9	da	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	10	case	_	_
+9	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	10	det	_	_
+10	fração	fração	NOUN	_	Gender=Fem|Number=Sing	7	nmod	_	_
+11	total	total	ADJ	_	Number=Sing	10	amod	_	_
+12	de	de	ADP	_	_	13	case	_	_
+13	exposição	exposição	NOUN	_	Gender=Fem|Number=Sing	10	nmod	_	SpaceAfter=No
+14	;	;	PUNCT	_	_	15	punct	_	_
+15	determinação	determinação	NOUN	_	Gender=Fem|Number=Sing	1	conj	_	_
+16-17	das	_	_	_	_	_	_	_	_
+16	de	de	ADP	_	_	18	case	_	_
+17	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	18	det	_	_
+18	taxas	taxa	NOUN	_	Gender=Fem|Number=Plur	15	nmod	_	_
+19	de	de	ADP	_	_	20	case	_	_
+20	risco	risco	NOUN	_	Gender=Masc|Number=Sing	18	nmod	_	_
+21	populacionais	populacional	ADJ	_	Number=Plur	20	amod	_	SpaceAfter=No
 22	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
@@ -2209,6 +2369,40 @@
 26	de	de	ADP	_	_	27	case	_	_
 27	transferrina	transferrina	NOUN	_	Gender=Fem|Number=Sing	25	nmod	_	_
 28	baixa	baixo	ADJ	_	Gender=Fem|Number=Sing	27	amod	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q009-s07
+# text = Morfologia das hemácias: normocítica e hipocrômica; ferritina normal; ferro sérico normal; capacidade de ligação do ferro baixa; saturação de transferrina normal.
+1	Morfologia	morfologia	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2-3	das	_	_	_	_	_	_	_	_
+2	de	de	ADP	_	_	4	case	_	_
+3	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	4	det	_	_
+4	hemácias	hemácia	NOUN	_	Gender=Fem|Number=Plur	1	nmod	_	SpaceAfter=No
+5	:	:	PUNCT	_	_	6	punct	_	_
+6	normocítica	normocítica	NOUN	_	Gender=Fem|Number=Sing	1	appos	_	_
+7	e	e	CCONJ	_	_	8	cc	_	_
+8	hipocrômica	hipocrômico	NOUN	_	Gender=Fem|Number=Sing	6	conj	_	SpaceAfter=No
+9	;	;	PUNCT	_	_	10	punct	_	_
+10	ferritina	ferritina	NOUN	_	Gender=Fem|Number=Sing	6	conj	_	_
+11	normal	normal	ADJ	_	Number=Sing	10	amod	_	SpaceAfter=No
+12	;	;	PUNCT	_	_	13	punct	_	_
+13	ferro	ferro	NOUN	_	Gender=Masc|Number=Sing	6	conj	_	_
+14	sérico	sérico	ADJ	_	Gender=Masc|Number=Sing	13	amod	_	_
+15	normal	normal	ADJ	_	Number=Sing	13	amod	_	SpaceAfter=No
+16	;	;	PUNCT	_	_	17	punct	_	_
+17	capacidade	capacidade	NOUN	_	Gender=Fem|Number=Sing	6	conj	_	_
+18	de	de	ADP	_	_	19	case	_	_
+19	ligação	ligação	NOUN	_	Gender=Fem|Number=Sing	17	nmod	_	_
+20-21	do	_	_	_	_	_	_	_	_
+20	de	de	ADP	_	_	22	case	_	_
+21	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	22	det	_	_
+22	ferro	ferro	NOUN	_	Gender=Masc|Number=Sing	19	nmod	_	_
+23	baixa	baixo	ADJ	_	Gender=Fem|Number=Sing	22	amod	_	SpaceAfter=No
+24	;	;	PUNCT	_	_	25	punct	_	_
+25	saturação	saturação	NOUN	_	Gender=Fem|Number=Sing	6	conj	_	_
+26	de	de	ADP	_	_	27	case	_	_
+27	transferrina	transferrina	NOUN	_	Gender=Fem|Number=Sing	25	nmod	_	_
+28	normal	normal	ADJ	_	Number=Sing	27	amod	_	SpaceAfter=No
 29	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
@@ -2308,7 +2502,18 @@
 # sent_id = revalida_2012_q010-s07
 # text = Cricotireoidotomia.
 1	Cricotireoidotomia	cricotireoidotomia	NOUN	_	Gender=Fem|Number=Sing	0	root	_	SpaceAfter=No
-2	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+2	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q010-s08
+# text = Ventilação não invasiva com CPAP e máscara.
+1	Ventilação	ventilação	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	não	não	ADV	_	_	3	advmod	_	_
+3	invasiva	invasivo	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	_
+4	com	com	ADP	_	_	5	case	_	_
+5	CPAP	CPAP	PROPN	_	_	1	nmod	_	_
+6	e	e	CCONJ	_	_	7	cc	_	_
+7	máscara	máscara	NOUN	_	Gender=Fem|Number=Sing	5	conj	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -2682,7 +2887,42 @@
 17	a	a	ADP	_	_	18	cc	_	_
 18	10	10	NUM	_	NumType=Card	16	conj	_	_
 19	dias	dia	NOUN	_	Gender=Masc|Number=Plur	8	obl	_	SpaceAfter=No
-20	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q011-s13
+# text = Enteropatia dependente da lactose; excluir fontes de lactose da dieta, prescrever probióticos, prebióticos e usar leite de soja ou fórmula láctea isenta de lactose.
+1	Enteropatia	enteropatia	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	dependente	dependente	ADJ	_	Number=Sing	1	amod	_	_
+3-4	da	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	5	case	_	_
+4	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	5	det	_	_
+5	lactose	lactose	NOUN	_	Gender=Fem|Number=Sing	2	obl	_	SpaceAfter=No
+6	;	;	PUNCT	_	_	7	punct	_	_
+7	excluir	excluir	VERB	_	VerbForm=Inf	1	parataxis	_	_
+8	fontes	fonte	NOUN	_	Gender=Fem|Number=Plur	7	obj	_	_
+9	de	de	ADP	_	_	10	case	_	_
+10	lactose	lactose	NOUN	_	Gender=Fem|Number=Sing	8	nmod	_	_
+11-12	da	_	_	_	_	_	_	_	_
+11	de	de	ADP	_	_	13	case	_	_
+12	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	13	det	_	_
+13	dieta	dieta	NOUN	_	Gender=Fem|Number=Sing	8	nmod	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	15	punct	_	_
+15	prescrever	prescrever	VERB	_	VerbForm=Inf	7	conj	_	_
+16	probióticos	probiótico	NOUN	_	Gender=Masc|Number=Plur	15	obj	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	18	punct	_	_
+18	prebióticos	prebiótico	NOUN	_	Gender=Masc|Number=Plur	16	conj	_	_
+19	e	e	CCONJ	_	_	20	cc	_	_
+20	usar	usar	VERB	_	VerbForm=Inf	7	conj	_	_
+21	leite	leite	NOUN	_	Gender=Masc|Number=Sing	20	obj	_	_
+22	de	de	ADP	_	_	23	case	_	_
+23	soja	soja	NOUN	_	Gender=Fem|Number=Sing	21	nmod	_	_
+24	ou	ou	CCONJ	_	_	25	cc	_	_
+25	fórmula	fórmula	NOUN	_	Gender=Fem|Number=Sing	21	conj	_	_
+26	láctea	lácteo	ADJ	_	Gender=Fem|Number=Sing	25	amod	_	_
+27	isenta	isento	ADJ	_	Gender=Fem|Number=Sing	25	amod	_	_
+28	de	de	ADP	_	_	29	case	_	_
+29	lactose	lactose	NOUN	_	Gender=Fem|Number=Sing	25	nmod	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -2866,6 +3106,32 @@
 11	molecular	molecular	ADJ	_	Number=Sing	10	amod	_	_
 12	de	de	ADP	_	_	13	case	_	_
 13	reação	reação	NOUN	_	Gender=Fem|Number=Sing	10	nmod	_	_
+14	em	em	ADP	_	_	15	case	_	_
+15	cadeia	cadeia	NOUN	_	Gender=Fem|Number=Sing	13	nmod	_	_
+16	mediada	mediar	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	13	acl	_	_
+17-18	pela	_	_	_	_	_	_	_	_
+17	por	por	ADP	_	_	19	case	_	_
+18	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	19	det	_	_
+19	polimerase	polimerase	NOUN	_	Gender=Fem|Number=Sing	16	obl:agent	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q012-s08
+# text = Cultura do escarro pelo método Löwestein-Jensen e técnica molecular e reação em cadeia mediada pela polimerase.
+1	Cultura	cultura	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2-3	do	_	_	_	_	_	_	_	_
+2	de	de	ADP	_	_	4	case	_	_
+3	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	4	det	_	_
+4	escarro	escarro	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	_
+5-6	pelo	_	_	_	_	_	_	_	_
+5	por	por	ADP	_	_	7	case	_	_
+6	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	7	det	_	_
+7	método	método	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	_
+8	Löwestein-Jensen	löwestein-jensar	PROPN	_	_	7	nmod	_	_
+9	e	e	CCONJ	_	_	10	cc	_	_
+10	técnica	técnica	NOUN	_	Gender=Fem|Number=Sing	7	conj	_	_
+11	molecular	molecular	ADJ	_	Number=Sing	10	amod	_	_
+12	e	e	CCONJ	_	_	13	cc	_	_
+13	reação	reação	NOUN	_	Gender=Fem|Number=Sing	10	conj	_	_
 14	em	em	ADP	_	_	15	case	_	_
 15	cadeia	cadeia	NOUN	_	Gender=Fem|Number=Sing	13	nmod	_	_
 16	mediada	mediar	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	13	acl	_	_
@@ -3256,8 +3522,30 @@
 15	técnica	técnica	NOUN	_	Gender=Fem|Number=Sing	1	obl	_	_
 16	de	de	ADP	_	_	17	case	_	_
 17	Western	Western	PROPN	_	_	15	nmod	_	_
-18	Blot	Blot	PROPN	_	_	17	flat:name	_	SpaceAfter=No
-19	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+18	Blot.	Blot.	PROPN	_	_	17	flat:name	_	_
+
+# sent_id = revalida_2012_q013-s13
+# text = a idade, a dor abdominal, o número de evacuações com sangue por dia e a VHS elevada.
+1	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	2	det	_	_
+2	idade	idade	NOUN	_	Gender=Fem|Number=Sing	0	root	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	5	punct	_	_
+4	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	5	det	_	_
+5	dor	dor	NOUN	_	Gender=Masc|Number=Sing	2	conj	_	_
+6	abdominal	abdominal	ADJ	_	Number=Sing	5	amod	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	9	punct	_	_
+8	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	9	det	_	_
+9	número	número	NOUN	_	Gender=Masc|Number=Sing	2	conj	_	_
+10	de	de	ADP	_	_	11	case	_	_
+11	evacuações	evacuação	NOUN	_	Gender=Fem|Number=Plur	9	nmod	_	_
+12	com	com	ADP	_	_	13	case	_	_
+13	sangue	sangue	NOUN	_	Gender=Masc|Number=Sing	11	nmod	_	_
+14	por	por	ADP	_	_	15	case	_	_
+15	dia	dia	NOUN	_	Gender=Masc|Number=Sing	11	nmod	_	_
+16	e	e	CCONJ	_	_	18	cc	_	_
+17	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	18	det	_	_
+18	VHS	VHS	PROPN	_	_	2	conj	_	_
+19	elevada	elevado	ADJ	_	Gender=Fem|Number=Sing|VerbForm=Part	18	amod	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	2	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -3561,7 +3849,30 @@
 16	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	17	det	_	_
 17	VHS	VHS	PROPN	_	_	2	conj	_	_
 18	elevada	elevado	ADJ	_	Gender=Fem|Number=Sing|VerbForm=Part	17	amod	_	SpaceAfter=No
-19	.	.	PUNCT	_	_	2	punct	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	2	punct	_	_
+
+# sent_id = revalida_2012_q014-s09
+# text = Solicitar análise sorológica para HIV, em uma nova amostra sanguínea, pela técnica de Imunofluorescência indireta.
+1	Solicitar	solicitar	VERB	_	VerbForm=Inf	0	root	_	_
+2	análise	análise	NOUN	_	Gender=Fem|Number=Sing	1	obj	_	_
+3	sorológica	sorológico	ADJ	_	Gender=Fem|Number=Sing	2	amod	_	_
+4	para	para	ADP	_	_	5	case	_	_
+5	HIV	HIV	PROPN	_	_	2	nmod	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	10	punct	_	_
+7	em	em	ADP	_	_	10	case	_	_
+8	uma	um	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	10	det	_	_
+9	nova	novo	ADJ	_	Gender=Fem|Number=Sing	10	amod	_	_
+10	amostra	amostra	NOUN	_	Gender=Fem|Number=Sing	1	obl	_	_
+11	sanguínea	sanguíneo	ADJ	_	Gender=Fem|Number=Sing	10	amod	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	15	punct	_	_
+13-14	pela	_	_	_	_	_	_	_	_
+13	por	por	ADP	_	_	15	case	_	_
+14	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	15	det	_	_
+15	técnica	técnica	NOUN	_	Gender=Fem|Number=Sing	1	obl	_	_
+16	de	de	ADP	_	_	17	case	_	_
+17	Imunofluorescência	Imunofluorescência	PROPN	_	_	15	nmod	_	_
+18	indireta	indireto	ADJ	_	Gender=Fem|Number=Sing	17	amod	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -3728,7 +4039,15 @@
 11	analgesia	analgesia	NOUN	_	Gender=Fem|Number=Sing	1	conj	_	_
 12	com	com	ADP	_	_	13	case	_	_
 13	morfina	morfina	NOUN	_	Gender=Fem|Number=Sing	11	nmod	_	SpaceAfter=No
-14	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q015-s09
+# text = Drenagem percutânea de emergência.
+1	Drenagem	drenagem	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	percutânea	percutâneo	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	_
+3	de	de	ADP	_	_	4	case	_	_
+4	emergência	emergência	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -3901,7 +4220,29 @@
 13	de	de	ADP	_	_	15	case	_	_
 14	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	15	det	_	_
 15	consulta	consulta	NOUN	_	Gender=Fem|Number=Sing	12	nmod	_	SpaceAfter=No
-16	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q016-s09
+# text = Prescrever anticoncepcional oral e solicitar a presença de um responsável pela menor para comunicar o fato.
+1	Prescrever	prescrever	VERB	_	VerbForm=Inf	0	root	_	_
+2	anticoncepcional	anticoncepcional	ADJ	_	Number=Sing	1	obj	_	_
+3	oral	oral	ADJ	_	Number=Sing	1	xcomp	_	_
+4	e	e	CCONJ	_	_	5	cc	_	_
+5	solicitar	solicitar	VERB	_	VerbForm=Inf	1	conj	_	_
+6	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	7	det	_	_
+7	presença	presença	NOUN	_	Gender=Fem|Number=Sing	5	obj	_	_
+8	de	de	ADP	_	_	10	case	_	_
+9	um	um	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	10	det	_	_
+10	responsável	responsável	NOUN	_	Number=Sing	7	nmod	_	_
+11-12	pela	_	_	_	_	_	_	_	_
+11	por	por	ADP	_	_	12	case	_	_
+12	a	o	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Dem	10	nmod	_	_
+13	menor	menor	ADJ	_	Number=Sing	12	amod	_	_
+14	para	para	ADP	_	_	15	mark	_	_
+15	comunicar	comunicar	VERB	_	VerbForm=Inf	5	advcl	_	_
+16	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	17	det	_	_
+17	fato	fato	NOUN	_	Gender=Masc|Number=Sing	15	obj	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -4181,7 +4522,33 @@
 15	de	de	ADP	_	_	17	case	_	_
 16	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	17	det	_	_
 17	oxigênio	oxigênio	NOUN	_	Gender=Masc|Number=Sing	14	nmod	_	SpaceAfter=No
-18	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q017-s13
+# text = Associação de beta-agonista e ipratrópio em *spray*, com espaçador, a cada 30 minutos; prednisolona oral e manutenção oxigênio.
+1	Associação	associação	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	de	de	ADP	_	_	3	case	_	_
+3	beta-agonista	beta-agonista	NOUN	_	Number=Sing	1	nmod	_	_
+4	e	e	CCONJ	_	_	5	cc	_	_
+5	ipratrópio	ipratrópio	NOUN	_	Gender=Masc|Number=Sing	3	conj	_	_
+6	em	em	ADP	_	_	7	case	_	_
+7	*spray	*spray	PROPN	_	_	1	nmod	_	SpaceAfter=No
+8	*	*	PUNCT	_	_	7	punct	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	11	punct	_	_
+10	com	com	ADP	_	_	11	case	_	_
+11	espaçador	espaçador	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	16	punct	_	_
+13	a	a	ADP	_	_	16	case	_	_
+14	cada	cada	DET	_	Number=Sing|PronType=Ind	16	det	_	_
+15	30	30	NUM	_	NumType=Card	16	nummod	_	_
+16	minutos	minuto	NOUN	_	Gender=Masc|Number=Plur	1	nmod	_	SpaceAfter=No
+17	;	;	PUNCT	_	_	18	punct	_	_
+18	prednisolona	prednisolona	NOUN	_	Gender=Fem|Number=Sing	1	conj	_	_
+19	oral	oral	ADJ	_	Number=Sing	18	amod	_	_
+20	e	e	CCONJ	_	_	21	cc	_	_
+21	manutenção	manutenção	NOUN	_	Gender=Fem|Number=Sing	18	conj	_	_
+22	oxigênio	oxigênio	NOUN	_	Gender=Masc|Number=Sing	21	nmod	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -4416,7 +4783,44 @@
 26	de	de	ADP	_	_	27	case	_	_
 27	nível	nível	NOUN	_	Gender=Masc|Number=Sing	25	nmod	_	_
 28	terciário	terciário	ADJ	_	Gender=Masc|Number=Sing	27	amod	_	SpaceAfter=No
-29	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q018-s09
+# text = Conversar com o obstetra e avisar que não poderá atender o bebê em maternidade de nível secundário e que, por esse motivo, não irá comparecer à sala de parto.
+1	Conversar	conversar	VERB	_	VerbForm=Inf	0	root	_	_
+2	com	com	ADP	_	_	4	case	_	_
+3	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	4	det	_	_
+4	obstetra	obstetra	NOUN	_	Number=Sing	1	obl	_	_
+5	e	e	CCONJ	_	_	6	cc	_	_
+6	avisar	avisar	VERB	_	VerbForm=Inf	1	conj	_	_
+7	que	que	SCONJ	_	_	9	mark	_	_
+8	não	não	ADV	_	_	9	advmod	_	_
+9	poderá	poder	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin	6	ccomp	_	_
+10	atender	atender	VERB	_	VerbForm=Inf	9	xcomp	_	_
+11	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	12	det	_	_
+12	bebê	bebê	NOUN	_	Gender=Masc|Number=Sing	10	obj	_	_
+13	em	em	ADP	_	_	14	case	_	_
+14	maternidade	maternidade	NOUN	_	Gender=Fem|Number=Sing	10	obl	_	_
+15	de	de	ADP	_	_	16	case	_	_
+16	nível	nível	NOUN	_	Gender=Masc|Number=Sing	14	nmod	_	_
+17	secundário	secundário	ADJ	_	Gender=Masc|Number=Sing	16	amod	_	_
+18	e	e	CCONJ	_	_	27	cc	_	_
+19	que	que	SCONJ	_	_	27	mark	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	23	punct	_	_
+21	por	por	ADP	_	_	23	case	_	_
+22	esse	esse	DET	_	Gender=Masc|Number=Sing|PronType=Dem	23	det	_	_
+23	motivo	motivo	NOUN	_	Gender=Masc|Number=Sing	27	obl	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	23	punct	_	_
+25	não	não	ADV	_	_	27	advmod	_	_
+26	irá	ir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin	27	aux	_	_
+27	comparecer	comparecer	VERB	_	VerbForm=Inf	9	conj	_	_
+28-29	à	_	_	_	_	_	_	_	_
+28	a	a	ADP	_	_	30	case	_	_
+29	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	30	det	_	_
+30	sala	sala	NOUN	_	Gender=Fem|Number=Sing	27	obl	_	_
+31	de	de	ADP	_	_	32	case	_	_
+32	parto	parto	NOUN	_	Gender=Masc|Number=Sing	30	nmod	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -4594,7 +4998,26 @@
 9	dipirona	dipirona	NOUN	_	Gender=Fem|Number=Sing	6	conj	_	_
 10	e	e	CCONJ	_	_	11	cc	_	_
 11	nebulização	nebulização	NOUN	_	Gender=Fem|Number=Sing	6	conj	_	SpaceAfter=No
-12	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q019-s09
+# text = Prescrever dipirona, nebulização sem uso de broncodilatador e reavaliar a paciente em 48 horas.
+1	Prescrever	prescrever	VERB	_	VerbForm=Inf	0	root	_	_
+2	dipirona	dipirona	NOUN	_	Gender=Fem|Number=Sing	1	obj	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	4	punct	_	_
+4	nebulização	nebulização	NOUN	_	Gender=Fem|Number=Sing	2	conj	_	_
+5	sem	sem	ADP	_	_	6	case	_	_
+6	uso	uso	NOUN	_	Gender=Masc|Number=Sing	4	nmod	_	_
+7	de	de	ADP	_	_	8	case	_	_
+8	broncodilatador	broncodilatador	NOUN	_	Gender=Masc|Number=Sing	6	nmod	_	_
+9	e	e	CCONJ	_	_	10	cc	_	_
+10	reavaliar	reavaliar	VERB	_	VerbForm=Inf	1	conj	_	_
+11	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	12	det	_	_
+12	paciente	paciente	NOUN	_	Number=Sing	10	obj	_	_
+13	em	em	ADP	_	_	15	case	_	_
+14	48	48	NUM	_	NumType=Card	15	nummod	_	_
+15	horas	hora	NOUN	_	Gender=Fem|Number=Plur	10	obl	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -4769,7 +5192,14 @@
 # text = toracostomia secundária.
 1	toracostomia	toracostomia	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
 2	secundária	secundário	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	SpaceAfter=No
-3	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+3	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q020-s09
+# text = toracostomia de urgência.
+1	toracostomia	toracostomia	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	de	de	ADP	_	_	3	case	_	_
+3	urgência	urgência	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -5069,8 +5499,23 @@
 11	existente	existente	ADJ	_	Number=Sing	10	amod	_	_
 12	de	de	ADP	_	_	13	case	_	_
 13	doença	doença	NOUN	_	Gender=Fem|Number=Sing	10	nmod	_	_
-14	tromboembólica	tromboembólico	ADJ	_	Gender=Fem|Number=Sing	13	amod	_	SpaceAfter=No
-15	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+14	tromboembólica.	tromboembólica.	ADJ	_	Gender=Fem|Number=Sing	13	amod	_	_
+
+# sent_id = revalida_2012_q021-s10
+# text = administrar antiarrítmicos intravenosos, para induzir reversão farmacológica da arritmia.
+1	administrar	administrar	VERB	_	VerbForm=Inf	0	root	_	_
+2	antiarrítmicos	antiarrítmico	NOUN	_	Gender=Masc|Number=Plur	1	obj	_	_
+3	intravenosos	intravenoso	ADJ	_	Gender=Masc|Number=Plur	2	amod	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	6	punct	_	_
+5	para	para	ADP	_	_	6	mark	_	_
+6	induzir	induzir	VERB	_	VerbForm=Inf	1	advcl	_	_
+7	reversão	reversão	NOUN	_	Gender=Fem|Number=Sing	6	obj	_	_
+8	farmacológica	farmacológico	ADJ	_	Gender=Fem|Number=Sing	7	amod	_	_
+9-10	da	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	11	case	_	_
+10	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	11	det	_	_
+11	arritmia	arritmia	NOUN	_	Gender=Fem|Number=Sing	7	nmod	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -5188,6 +5633,14 @@
 2	baixo	baixo	ADJ	_	Gender=Masc|Number=Sing	1	amod	_	_
 3	de	de	ADP	_	_	4	case	_	_
 4	células	célula	NOUN	_	Gender=Fem|Number=Plur	1	nmod	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q022-s09
+# text = Número elevado de linfócitos.
+1	Número	número	NOUN	_	Gender=Masc|Number=Sing	0	root	_	_
+2	elevado	elevado	ADJ	_	Gender=Masc|Number=Sing|VerbForm=Part	1	amod	_	_
+3	de	de	ADP	_	_	4	case	_	_
+4	linfócitos	linfócito	NOUN	_	Gender=Masc|Number=Plur	1	nmod	_	SpaceAfter=No
 5	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
@@ -5341,6 +5794,14 @@
 2	e	e	CCONJ	_	_	3	cc	_	_
 3	penicilina	penicilina	NOUN	_	Gender=Fem|Number=Sing	1	conj	_	_
 4	benzatina	benzatino	ADJ	_	Gender=Fem|Number=Sing	3	amod	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q023-s09
+# text = Hexaclorobenzeno e ácido nalidíxico.
+1	Hexaclorobenzeno	hexaclorobenzeno	NOUN	_	Gender=Masc|Number=Sing	0	root	_	_
+2	e	e	CCONJ	_	_	3	cc	_	_
+3	ácido	ácido	NOUN	_	Gender=Masc|Number=Sing	1	conj	_	_
+4	nalidíxico	nalidíxico	ADJ	_	Gender=Masc|Number=Sing	3	amod	_	SpaceAfter=No
 5	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
@@ -5497,6 +5958,15 @@
 3	os	o	DET	_	Definite=Def|Gender=Masc|Number=Plur|PronType=Art	4	det	_	_
 4	ovários	ovário	NOUN	_	Gender=Masc|Number=Plur	1	nmod	_	_
 5	policísticos	policístico	ADJ	_	Gender=Masc|Number=Plur	4	amod	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q024-s10
+# text = Sinéquias uterinas decorrentes de endometrite.
+1	Sinéquias	sinéquia	NOUN	_	Gender=Fem|Number=Plur	0	root	_	_
+2	uterinas	uterino	ADJ	_	Gender=Fem|Number=Plur	1	amod	_	_
+3	decorrentes	decorrente	ADJ	_	Number=Plur	1	amod	_	_
+4	de	de	ADP	_	_	5	case	_	_
+5	endometrite	endometrite	NOUN	_	Gender=Masc|Number=Sing	3	obl	_	SpaceAfter=No
 6	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
@@ -5704,8 +6174,17 @@
 2	de	de	ADP	_	_	3	case	_	_
 3	radioterapia	radioterapia	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	_
 4	e	e	CCONJ	_	_	5	cc	_	_
-5	quimioterapia	quimioterapia	NOUN	_	Gender=Fem|Number=Sing	3	conj	_	SpaceAfter=No
-6	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+5	quimioterapia.	quimioterapia.	NOUN	_	Number=Sing	3	conj	_	_
+
+# sent_id = revalida_2012_q025-s12
+# text = associação de Iodo 131 e quimioterapia.
+1	associação	associação	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	de	de	ADP	_	_	3	case	_	_
+3	Iodo	Iodo	PROPN	_	_	1	nmod	_	_
+4	131	131	NUM	_	NumType=Card	3	nmod	_	_
+5	e	e	CCONJ	_	_	6	cc	_	_
+6	quimioterapia	quimioterapia	NOUN	_	Gender=Fem|Number=Sing	3	conj	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -5897,7 +6376,30 @@
 19	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	20	det	_	_
 20	infecção	infecção	NOUN	_	Gender=Fem|Number=Sing	17	nmod	_	_
 21	latente	latente	ADJ	_	Number=Sing	20	amod	_	SpaceAfter=No
-22	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q026-s08
+# text = Iniciar tratamento profilático com hidrazida até 3 meses após a negativação do escarro da mãe.
+1	Iniciar	iniciar	VERB	_	VerbForm=Inf	0	root	_	_
+2	tratamento	tratamento	NOUN	_	Gender=Masc|Number=Sing	1	obj	_	_
+3	profilático	profilático	ADJ	_	Gender=Masc|Number=Sing	2	amod	_	_
+4	com	com	ADP	_	_	5	case	_	_
+5	hidrazida	hidrazida	NOUN	_	Gender=Fem|Number=Sing	2	nmod	_	_
+6	até	até	ADP	_	_	8	case	_	_
+7	3	3	NUM	_	NumType=Card	8	nummod	_	_
+8	meses	mês	NOUN	_	Gender=Masc|Number=Plur	1	obl	_	_
+9	após	após	ADP	_	_	11	case	_	_
+10	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	11	det	_	_
+11	negativação	negativação	NOUN	_	Gender=Fem|Number=Sing	1	obl	_	_
+12-13	do	_	_	_	_	_	_	_	_
+12	de	de	ADP	_	_	14	case	_	_
+13	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	14	det	_	_
+14	escarro	escarro	NOUN	_	Gender=Masc|Number=Sing	11	nmod	_	_
+15-16	da	_	_	_	_	_	_	_	_
+15	de	de	ADP	_	_	17	case	_	_
+16	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	17	det	_	_
+17	mãe	mãe	NOUN	_	Gender=Fem|Number=Sing	14	nmod	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -6156,8 +6658,15 @@
 2	oval	oval	ADJ	_	Number=Sing	1	amod	_	_
 3	patente	patente	ADJ	_	Number=Sing	1	amod	_	_
 4	e	e	CCONJ	_	_	5	cc	_	_
-5	ibuprofeno	ibuprofeno	NOUN	_	Gender=Masc|Number=Sing	3	conj	_	SpaceAfter=No
-6	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+5	ibuprofeno.	ibuprofeno.	NOUN	_	Gender=Masc|Number=Sing	1	conj	_	_
+
+# sent_id = revalida_2012_q027-s13
+# text = insuficiência tricúspide e naproxeno.
+1	insuficiência	insuficiência	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	tricúspide	tricúspide	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	_
+3	e	e	CCONJ	_	_	4	cc	_	_
+4	naproxeno	naproxeno	NOUN	_	Gender=Masc|Number=Sing	2	conj	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -6372,7 +6881,20 @@
 5	prevenir	prevenir	VERB	_	VerbForm=Inf	1	acl	_	_
 6	edema	edema	NOUN	_	Gender=Masc|Number=Sing	5	obj	_	_
 7	cerebral	cerebral	ADJ	_	Number=Sing	6	amod	_	SpaceAfter=No
-8	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q028-s11
+# text = Administração de nitroprussiato de sódio, por via endovenosa.
+1	Administração	administração	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	de	de	ADP	_	_	3	case	_	_
+3	nitroprussiato	nitroprussiato	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	_
+4	de	de	ADP	_	_	5	case	_	_
+5	sódio	sódio	NOUN	_	Gender=Masc|Number=Sing	3	nmod	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	8	punct	_	_
+7	por	por	ADP	_	_	8	case	_	_
+8	via	via	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	_
+9	endovenosa	endovenoso	ADJ	_	Gender=Fem|Number=Sing	8	amod	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -6576,7 +7098,24 @@
 12	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	13	det	_	_
 13	notificação	notificação	NOUN	_	Gender=Fem|Number=Sing	11	obj	_	_
 14	compulsória	compulsório	ADJ	_	Gender=Fem|Number=Sing	13	amod	_	SpaceAfter=No
-15	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q029-s10
+# text = Encaminhar o paciente para o ambulatório de Geriatria e fazer a notificação compulsória.
+1	Encaminhar	encaminhar	VERB	_	VerbForm=Inf	0	root	_	_
+2	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	3	det	_	_
+3	paciente	paciente	NOUN	_	Number=Sing	1	obj	_	_
+4	para	para	ADP	_	_	6	case	_	_
+5	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	6	det	_	_
+6	ambulatório	ambulatório	NOUN	_	Gender=Masc|Number=Sing	1	obl	_	_
+7	de	de	ADP	_	_	8	case	_	_
+8	Geriatria	Geriatria	PROPN	_	_	6	nmod	_	_
+9	e	e	CCONJ	_	_	10	cc	_	_
+10	fazer	fazer	VERB	_	VerbForm=Inf	1	conj	_	_
+11	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	12	det	_	_
+12	notificação	notificação	NOUN	_	Gender=Fem|Number=Sing	10	obj	_	_
+13	compulsória	compulsório	ADJ	_	Gender=Fem|Number=Sing	12	amod	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -6777,8 +7316,14 @@
 3	com	com	ADP	_	_	4	case	_	_
 4	válvula	válvula	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	_
 5	de	de	ADP	_	_	6	case	_	_
-6	Heimlich	Heimlich	PROPN	_	_	4	nmod	_	SpaceAfter=No
-7	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+6	Heimlich.	Heimlich.	PROPN	_	_	4	nmod	_	_
+
+# sent_id = revalida_2012_q030-s09
+# text = toracocentese de alívio.
+1	toracocentese	toracocentese	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	de	de	ADP	_	_	3	case	_	_
+3	alívio	alívio	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -7157,7 +7702,19 @@
 3	>	>	PUNCT	_	_	5	punct	_	_
 4	30	30	NUM	_	NumType=Card	5	nummod	_	SpaceAfter=No
 5	%	%	SYM	_	_	1	parataxis	_	SpaceAfter=No
-6	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q031-s16
+# text = Idade do paciente > 1 ano.
+1	Idade	idade	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2-3	do	_	_	_	_	_	_	_	_
+2	de	de	ADP	_	_	4	case	_	_
+3	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	4	det	_	_
+4	paciente	paciente	NOUN	_	Number=Sing	1	nmod	_	_
+5	>	>	PUNCT	_	_	7	punct	_	_
+6	1	1	NUM	_	NumType=Card	7	nummod	_	_
+7	ano	ano	NOUN	_	Gender=Masc|Number=Sing	1	parataxis	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -7324,7 +7881,19 @@
 4	lesões	lesão	NOUN	_	Gender=Fem|Number=Plur	1	nmod	_	_
 5	de	de	ADP	_	_	6	case	_	_
 6	bordos	bordo	NOUN	_	Gender=Masc|Number=Plur	4	nmod	_	SpaceAfter=No
-7	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q032-s09
+# text = hemácias bem conservadas em número superior a 10/campo.
+1	hemácias	hemácia	NOUN	_	Gender=Fem|Number=Plur	0	root	_	_
+2	bem	bem	ADV	_	_	3	advmod	_	_
+3	conservadas	conservado	ADJ	_	Gender=Fem|Number=Plur|VerbForm=Part	1	amod	_	_
+4	em	em	ADP	_	_	5	case	_	_
+5	número	número	NOUN	_	Gender=Masc|Number=Sing	3	obl	_	_
+6	superior	superior	ADJ	_	Number=Sing	5	amod	_	_
+7	a	a	ADP	_	_	8	case	_	_
+8	10/campo	10/campo	NOUN	_	Gender=Masc|Number=Sing	6	obl	_	SpaceAfter=No
+9	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -7546,7 +8115,21 @@
 11	em	em	ADP	_	_	12	case	_	_
 12	regime	regime	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	_
 13	ambulatorial	ambulatorial	ADJ	_	Number=Sing	12	amod	_	SpaceAfter=No
-14	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q033-s10
+# text = Antibioticoterapia endovenosa (gentamicina e clindamicina) e curetagem uterina.
+1	Antibioticoterapia	antibioticoterapia	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	endovenosa	endovenoso	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	_
+3	(	(	PUNCT	_	_	4	punct	_	SpaceAfter=No
+4	gentamicina	gentamicina	NOUN	_	Gender=Fem|Number=Sing	1	appos	_	_
+5	e	e	CCONJ	_	_	6	cc	_	_
+6	clindamicina	clindamicina	NOUN	_	Gender=Fem|Number=Sing	4	conj	_	SpaceAfter=No
+7	)	)	PUNCT	_	_	4	punct	_	_
+8	e	e	CCONJ	_	_	9	cc	_	_
+9	curetagem	curetagem	NOUN	_	Gender=Fem|Number=Sing	1	conj	_	_
+10	uterina	uterino	ADJ	_	Gender=Fem|Number=Sing	9	amod	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -7779,8 +8362,17 @@
 2	de	de	ADP	_	_	3	case	_	_
 3	canal	canal	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	_
 4	de	de	ADP	_	_	5	case	_	_
-5	parto	parto	NOUN	_	Gender=Masc|Number=Sing	3	nmod	_	SpaceAfter=No
-6	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+5	parto.	parto.	NOUN	_	Gender=Masc|Number=Sing	3	nmod	_	_
+
+# sent_id = revalida_2012_q034-s12
+# text = carcinoma de células claras de vagina.
+1	carcinoma	carcinoma	NOUN	_	Gender=Masc|Number=Sing	0	root	_	_
+2	de	de	ADP	_	_	3	case	_	_
+3	células	célula	NOUN	_	Gender=Fem|Number=Plur	1	nmod	_	_
+4	claras	claro	ADJ	_	Gender=Fem|Number=Plur	3	amod	_	_
+5	de	de	ADP	_	_	6	case	_	_
+6	vagina	vagina	NOUN	_	Gender=Fem|Number=Sing	3	nmod	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -8150,7 +8742,35 @@
 13	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	14	det	_	_
 14	varizes	variz	NOUN	_	Gender=Fem|Number=Plur	10	nmod	_	_
 15	esofágicas	esofágico	ADJ	_	Gender=Fem|Number=Plur	14	amod	_	SpaceAfter=No
-16	.	.	PUNCT	_	_	4	punct	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	4	punct	_	_
+
+# sent_id = revalida_2012_q035-s17
+# text = Trata-se de rotura de varizes esofágicas.
+1-2	Trata-se	_	_	_	_	_	_	_	_
+1	Trata	tratar	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
+2	se	se	PRON	_	Case=Nom|Person=3|PronType=Prs	1	expl:impers	_	_
+3	de	de	ADP	_	_	4	case	_	_
+4	rotura	rotura	NOUN	_	Gender=Fem|Number=Sing	1	obl	_	_
+5	de	de	ADP	_	_	6	case	_	_
+6	varizes	variz	NOUN	_	Gender=Fem|Number=Plur	4	nmod	_	_
+7	esofágicas	esofágico	ADJ	_	Gender=Fem|Number=Plur	6	amod	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q035-s18
+# text = As medidas emergenciais incluem reposição volêmica e passagem de balão de Sengstaken-Blakemore.
+1	As	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	2	det	_	_
+2	medidas	medida	NOUN	_	Gender=Fem|Number=Plur	4	nsubj	_	_
+3	emergenciais	emergencial	ADJ	_	Number=Plur	2	amod	_	_
+4	incluem	incluir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
+5	reposição	reposição	NOUN	_	Gender=Fem|Number=Sing	4	obj	_	_
+6	volêmica	volêmico	ADJ	_	Gender=Fem|Number=Sing	5	amod	_	_
+7	e	e	CCONJ	_	_	8	cc	_	_
+8	passagem	passagem	NOUN	_	Gender=Fem|Number=Sing	5	conj	_	_
+9	de	de	ADP	_	_	10	case	_	_
+10	balão	balão	NOUN	_	Gender=Masc|Number=Sing	8	nmod	_	_
+11	de	de	ADP	_	_	12	case	_	_
+12	Sengstaken-Blakemore	Sengstaken-blakEmore	PROPN	_	_	10	nmod	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	4	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -8288,6 +8908,29 @@
 15	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	16	det	_	_
 16	episodio	episodio	NOUN	_	Gender=Masc|Number=Sing	13	nmod	_	_
 17	epidêmico	epidêmico	ADJ	_	Gender=Masc|Number=Sing	16	amod	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q036-s07
+# text = Capacitar seletivamente os profissionais de saúde a serem mobilizados na atenção aos suspeitos de dengue.
+1	Capacitar	capacitar	VERB	_	VerbForm=Inf	0	root	_	_
+2	seletivamente	seletivamente	ADV	_	_	1	advmod	_	_
+3	os	o	DET	_	Definite=Def|Gender=Masc|Number=Plur|PronType=Art	4	det	_	_
+4	profissionais	profissional	NOUN	_	Number=Plur	1	obj	_	_
+5	de	de	ADP	_	_	6	case	_	_
+6	saúde	saúde	NOUN	_	Gender=Fem|Number=Sing	4	nmod	_	_
+7	a	a	ADP	_	_	9	mark	_	_
+8	serem	ser	AUX	_	Number=Plur|Person=3|VerbForm=Inf	9	aux:pass	_	_
+9	mobilizados	mobilizar	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	1	advcl	_	_
+10-11	na	_	_	_	_	_	_	_	_
+10	em	em	ADP	_	_	12	case	_	_
+11	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	12	det	_	_
+12	atenção	atenção	NOUN	_	Gender=Fem|Number=Sing	9	obl	_	_
+13-14	aos	_	_	_	_	_	_	_	_
+13	a	a	ADP	_	_	15	case	_	_
+14	os	o	DET	_	Definite=Def|Gender=Masc|Number=Plur|PronType=Art	15	det	_	_
+15	suspeitos	suspeito	NOUN	_	Gender=Masc|Number=Plur	12	nmod	_	_
+16	de	de	ADP	_	_	17	case	_	_
+17	dengue	dengue	NOUN	_	Gender=Masc|Number=Sing	15	nmod	_	SpaceAfter=No
 18	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
@@ -8498,6 +9141,13 @@
 1	asma	asma	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
 2	brônquica	brônquico	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	_
 3	intermitente	intermitente	ADJ	_	Number=Sing	1	amod	_	_
+4	moderada.	moderado	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	_
+
+# sent_id = revalida_2012_q037-s11
+# text = asma brônquica persistente moderada.
+1	asma	asma	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	brônquica	brônquico	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	_
+3	persistente	persistente	ADJ	_	Number=Sing	1	amod	_	_
 4	moderada	moderado	ADJ	_	Gender=Fem|Number=Sing|VerbForm=Part	1	amod	_	SpaceAfter=No
 5	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
@@ -8594,7 +9244,7 @@
 # sent_id = revalida_2012_q038-s04
 # text = hipertensão antes das 20 semanas de gestação com proteinúria de 24 horas com mais de 300 mg/L, apresenta característica de hipertensão crônica.
 1	hipertensão	hipertensão	NOUN	_	Gender=Fem|Number=Sing	20	nsubj	_	_
-2	antes	antes	ADV	_	_	1	advmod	_	_
+2	antes	antes	ADV	_	_	20	advmod	_	_
 3-4	das	_	_	_	_	_	_	_	_
 3	de	de	ADP	_	_	6	case	_	_
 4	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	6	det	_	_
@@ -8617,8 +9267,42 @@
 21	característica	característica	NOUN	_	Gender=Fem|Number=Sing	20	obj	_	_
 22	de	de	ADP	_	_	23	case	_	_
 23	hipertensão	hipertensão	NOUN	_	Gender=Fem|Number=Sing	21	nmod	_	_
-24	crônica	crônico	ADJ	_	Gender=Fem|Number=Sing	23	amod	_	SpaceAfter=No
-25	.	.	PUNCT	_	_	20	punct	_	SpaceAfter=No
+24	crônica.	crônica.	ADJ	_	Number=Sing	23	amod	_	_
+
+# sent_id = revalida_2012_q038-s05
+# text = acréscimo na pressão diastólica de 15 mmHg e na sistólica de 30 mmHg, com edema, apresenta características de doença hipertensiva específica da gestação.
+1	acréscimo	acréscimo	NOUN	_	Gender=Masc|Number=Sing	20	nsubj	_	_
+2-3	na	_	_	_	_	_	_	_	_
+2	em	em	ADP	_	_	4	case	_	_
+3	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	4	det	_	_
+4	pressão	pressão	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	_
+5	diastólica	diastólico	ADJ	_	Gender=Fem|Number=Sing	4	amod	_	_
+6	de	de	ADP	_	_	8	case	_	_
+7	15	15	NUM	_	NumType=Card	8	nummod	_	_
+8	mmHg	mmhg	NOUN	_	Gender=Masc|Number=Plur	4	nmod	_	_
+9	e	e	CCONJ	_	_	12	cc	_	_
+10-11	na	_	_	_	_	_	_	_	_
+10	em	em	ADP	_	_	12	case	_	_
+11	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	12	det	_	_
+12	sistólica	sistólico	NOUN	_	Gender=Fem|Number=Sing	4	conj	_	_
+13	de	de	ADP	_	_	15	case	_	_
+14	30	30	NUM	_	NumType=Card	15	nummod	_	_
+15	mmHg	mmhg	NOUN	_	Gender=Masc|Number=Plur	12	nmod	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	18	punct	_	_
+17	com	com	ADP	_	_	18	case	_	_
+18	edema	edema	NOUN	_	Gender=Masc|Number=Sing	12	nmod	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	18	punct	_	_
+20	apresenta	apresentar	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
+21	características	característica	NOUN	_	Gender=Fem|Number=Plur	20	obj	_	_
+22	de	de	ADP	_	_	23	case	_	_
+23	doença	doença	NOUN	_	Gender=Fem|Number=Sing	21	nmod	_	_
+24	hipertensiva	hipertensivo	ADJ	_	Gender=Fem|Number=Sing	23	amod	_	_
+25	específica	específico	ADJ	_	Gender=Fem|Number=Sing	23	amod	_	_
+26-27	da	_	_	_	_	_	_	_	_
+26	de	de	ADP	_	_	28	case	_	_
+27	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	28	det	_	_
+28	gestação	gestação	NOUN	_	Gender=Fem|Number=Sing	23	nmod	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	20	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -8858,7 +9542,21 @@
 10	recaptação	recaptação	NOUN	_	Gender=Fem|Number=Sing	6	nmod	_	_
 11	de	de	ADP	_	_	12	case	_	_
 12	serotonina	serotonina	NOUN	_	Gender=Fem|Number=Sing	10	nmod	_	SpaceAfter=No
-13	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q039-s12
+# text = Prescrição de associação de antidepressivo inibidor de serotonina e antipsicótico.
+1	Prescrição	prescrição	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	de	de	ADP	_	_	3	case	_	_
+3	associação	associação	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	_
+4	de	de	ADP	_	_	5	case	_	_
+5	antidepressivo	antidepressivo	NOUN	_	Gender=Masc|Number=Sing	3	nmod	_	_
+6	inibidor	inibidor	ADJ	_	Gender=Masc|Number=Sing	5	amod	_	_
+7	de	de	ADP	_	_	8	case	_	_
+8	serotonina	serotonina	NOUN	_	Gender=Fem|Number=Sing	5	nmod	_	_
+9	e	e	CCONJ	_	_	10	cc	_	_
+10	antipsicótico	antipsicótico	NOUN	_	Gender=Masc|Number=Sing	8	conj	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -9066,7 +9764,17 @@
 1	endoscopia	endoscopia	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
 2	digestiva	digestivo	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	_
 3	alta	alto	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	SpaceAfter=No
-4	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q040-s10
+# text = ressonância magnética do abdome.
+1	ressonância	ressonância	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	magnética	magnético	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	_
+3-4	do	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	5	case	_	_
+4	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	5	det	_	_
+5	abdome	abdome	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -9177,6 +9885,11 @@
 # sent_id = revalida_2012_q041-s06
 # text = Resolubilidade.
 1	Resolubilidade	resolubilidade	NOUN	_	Gender=Fem|Number=Sing	0	root	_	SpaceAfter=No
+2	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q041-s07
+# text = Descentralização.
+1	Descentralização	descentralização	NOUN	_	Gender=Fem|Number=Sing	0	root	_	SpaceAfter=No
 2	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
@@ -9490,8 +10203,37 @@
 31-32	do	_	_	_	_	_	_	_	_
 31	de	de	ADP	_	_	33	case	_	_
 32	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	33	det	_	_
-33	seio	seio	NOUN	_	Gender=Masc|Number=Sing	30	nmod	_	SpaceAfter=No
-34	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+33	seio.	seio.	NOUN	_	Gender=Masc|Number=Sing	30	nmod	_	_
+
+# sent_id = revalida_2012_q042-s12
+# text = estabelecer horários fixos de mamadas a cada 3 horas, de modo a disciplinar a criança, evitando que ela mesma tenha horários aleatórios para alimentação.
+1	estabelecer	estabelecer	VERB	_	VerbForm=Inf	0	root	_	_
+2	horários	horário	NOUN	_	Gender=Masc|Number=Plur	1	obj	_	_
+3	fixos	fixo	ADJ	_	Gender=Masc|Number=Plur	2	amod	_	_
+4	de	de	ADP	_	_	5	case	_	_
+5	mamadas	mamada	NOUN	_	Gender=Fem|Number=Plur	2	nmod	_	_
+6	a	a	ADP	_	_	9	case	_	_
+7	cada	cada	DET	_	Number=Sing|PronType=Ind	9	det	_	_
+8	3	3	NUM	_	NumType=Card	9	nummod	_	_
+9	horas	hora	NOUN	_	Gender=Fem|Number=Plur	1	obl	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	12	punct	_	_
+11	de	de	ADP	_	_	12	case	_	_
+12	modo	modo	NOUN	_	Gender=Masc|Number=Sing	1	obl	_	_
+13	a	a	ADP	_	_	14	mark	_	_
+14	disciplinar	disciplinar	VERB	_	VerbForm=Inf	12	acl	_	_
+15	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	16	det	_	_
+16	criança	criança	NOUN	_	Gender=Fem|Number=Sing	14	obj	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	18	punct	_	_
+18	evitando	evitar	VERB	_	VerbForm=Ger	14	advcl	_	_
+19	que	que	SCONJ	_	_	22	mark	_	_
+20	ela	ele	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	22	nsubj	_	_
+21	mesma	mesmo	DET	_	Gender=Fem|Number=Sing|PronType=Dem	20	det	_	_
+22	tenha	ter	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	18	ccomp	_	_
+23	horários	horário	NOUN	_	Gender=Masc|Number=Plur	22	obj	_	_
+24	aleatórios	aleatório	ADJ	_	Gender=Masc|Number=Plur	23	amod	_	_
+25	para	para	ADP	_	_	26	case	_	_
+26	alimentação	alimentação	NOUN	_	Gender=Fem|Number=Sing	23	nmod	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -9788,7 +10530,15 @@
 5	em	em	ADP	_	_	7	case	_	_
 6	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	7	det	_	_
 7	fezes	fez	NOUN	_	Gender=Fem|Number=Plur	4	obl	_	SpaceAfter=No
-8	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q043-s17
+# text = tomografia computadorizada de abdome.
+1	tomografia	tomografia	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	computadorizada	computadorizado	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	_
+3	de	de	ADP	_	_	4	case	_	_
+4	abdome	abdome	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -9906,6 +10656,15 @@
 3	tratamento	tratamento	NOUN	_	Gender=Masc|Number=Sing	1	conj	_	_
 4	com	com	ADP	_	_	5	case	_	_
 5	ampicilina	ampicilina	NOUN	_	Gender=Fem|Number=Sing	3	nmod	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q044-s08
+# text = Gardenerella; tratamento com secnidazol.
+1	Gardenerella	Gardenerella	PROPN	_	_	0	root	_	SpaceAfter=No
+2	;	;	PUNCT	_	_	3	punct	_	_
+3	tratamento	tratamento	NOUN	_	Gender=Masc|Number=Sing	1	parataxis	_	_
+4	com	com	ADP	_	_	5	case	_	_
+5	secnidazol	secnidazol	NOUN	_	Gender=Masc|Number=Sing	3	nmod	_	SpaceAfter=No
 6	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
@@ -10052,7 +10811,18 @@
 # sent_id = revalida_2012_q045-s08
 # text = Colangioressonância.
 1	Colangioressonância	colangioressonância	NOUN	_	Gender=Fem|Number=Sing	0	root	_	SpaceAfter=No
-2	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+2	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q045-s09
+# text = Mudanças de dieta e analgésicos sob demanda.
+1	Mudanças	mudança	NOUN	_	Gender=Fem|Number=Plur	0	root	_	_
+2	de	de	ADP	_	_	3	case	_	_
+3	dieta	dieta	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	_
+4	e	e	CCONJ	_	_	5	cc	_	_
+5	analgésicos	analgésico	NOUN	_	Gender=Masc|Number=Plur	3	conj	_	_
+6	sob	sob	ADP	_	_	7	case	_	_
+7	demanda	demanda	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -10280,7 +11050,31 @@
 15	de	de	ADP	_	_	17	case	_	_
 16	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	17	det	_	_
 17	lesão	lesão	NOUN	_	Gender=Fem|Number=Sing	14	nmod	_	SpaceAfter=No
-18	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q046-s10
+# text = Hanseníase em sua forma virchowiana; investigar presença de bacilos álcool-ácido-resistentes por pesquisa direta ou biópsia da lesão.
+1	Hanseníase	hanseníase	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	em	em	ADP	_	_	4	case	_	_
+3	sua	seu	DET	_	Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	4	det	_	_
+4	forma	forma	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	_
+5	virchowiana	virchowiano	ADJ	_	Gender=Fem|Number=Sing	4	amod	_	SpaceAfter=No
+6	;	;	PUNCT	_	_	7	punct	_	_
+7	investigar	investigar	VERB	_	VerbForm=Inf	1	parataxis	_	_
+8	presença	presença	NOUN	_	Gender=Fem|Number=Sing	7	obj	_	_
+9	de	de	ADP	_	_	10	case	_	_
+10	bacilos	bacilo	NOUN	_	Gender=Masc|Number=Plur	8	nmod	_	_
+11	álcool-ácido-resistentes	álcool-ácido-resistente	ADJ	_	Number=Plur	10	amod	_	_
+12	por	por	ADP	_	_	13	case	_	_
+13	pesquisa	pesquisa	NOUN	_	Gender=Fem|Number=Sing	8	nmod	_	_
+14	direta	direto	ADJ	_	Gender=Fem|Number=Sing	13	amod	_	_
+15	ou	ou	CCONJ	_	_	16	cc	_	_
+16	biópsia	biópsia	NOUN	_	Gender=Fem|Number=Sing	13	conj	_	_
+17-18	da	_	_	_	_	_	_	_	_
+17	de	de	ADP	_	_	19	case	_	_
+18	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	19	det	_	_
+19	lesão	lesão	NOUN	_	Gender=Fem|Number=Sing	16	nmod	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -10384,7 +11178,39 @@
 22	grandes	grande	ADJ	_	Number=Plur	23	amod	_	_
 23	centros	centro	NOUN	_	Gender=Masc|Number=Plur	19	obl	_	_
 24	urbanos	urbano	ADJ	_	Gender=Masc|Number=Plur	23	amod	_	SpaceAfter=No
-25	.	.	PUNCT	_	_	19	punct	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	19	punct	_	_
+
+# sent_id = revalida_2012_q047-s05
+# text = os vírus A, D e E, do tipo RNA, têm transmissão entérica e as infecções ocorrem nas formas esporádica e epidêmica.
+1	os	o	DET	_	Definite=Def|Gender=Masc|Number=Plur|PronType=Art	2	det	_	_
+2	vírus	vírus	NOUN	_	Gender=Masc|Number=Plur	14	nsubj	_	_
+3	A	A	PROPN	_	_	2	nmod	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	5	punct	_	_
+5	D	D	PROPN	_	_	3	conj	_	_
+6	e	e	CCONJ	_	_	7	cc	_	_
+7	E	E	PROPN	_	_	3	conj	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	11	punct	_	_
+9-10	do	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	11	case	_	_
+10	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	11	det	_	_
+11	tipo	tipo	NOUN	_	Gender=Masc|Number=Sing	2	nmod	_	_
+12	RNA	RNA	PROPN	_	_	11	nmod	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	11	punct	_	_
+14	têm	ter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
+15	transmissão	transmissão	NOUN	_	Gender=Fem|Number=Sing	14	obj	_	_
+16	entérica	entérico	ADJ	_	Gender=Fem|Number=Sing	15	amod	_	_
+17	e	e	CCONJ	_	_	20	cc	_	_
+18	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	19	det	_	_
+19	infecções	infecção	NOUN	_	Gender=Fem|Number=Plur	20	nsubj	_	_
+20	ocorrem	ocorrer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	14	conj	_	_
+21-22	nas	_	_	_	_	_	_	_	_
+21	em	em	ADP	_	_	23	case	_	_
+22	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	23	det	_	_
+23	formas	forma	NOUN	_	Gender=Fem|Number=Plur	20	obl	_	_
+24	esporádica	esporádico	ADJ	_	Gender=Fem|Number=Sing	23	amod	_	_
+25	e	e	CCONJ	_	_	26	cc	_	_
+26	epidêmica	epidêmico	ADJ	_	Gender=Fem|Number=Sing	24	conj	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	14	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -10579,7 +11405,25 @@
 9	área	área	NOUN	_	Gender=Fem|Number=Sing	6	nmod	_	_
 10	de	de	ADP	_	_	11	case	_	_
 11	abrangência	abrangência	NOUN	_	Gender=Fem|Number=Sing	9	nmod	_	SpaceAfter=No
-12	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q048-s09
+# text = realizar o acolhimento das gestantes encaminhadas ao ambulatório de pré-natal.
+1	realizar	realizar	VERB	_	VerbForm=Inf	0	root	_	_
+2	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	3	det	_	_
+3	acolhimento	acolhimento	NOUN	_	Gender=Masc|Number=Sing	1	obj	_	_
+4-5	das	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	6	case	_	_
+5	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	6	det	_	_
+6	gestantes	gestante	NOUN	_	Number=Plur	3	nmod	_	_
+7	encaminhadas	encaminhar	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	6	acl	_	_
+8-9	ao	_	_	_	_	_	_	_	_
+8	a	a	ADP	_	_	10	case	_	_
+9	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	10	det	_	_
+10	ambulatório	ambulatório	NOUN	_	Gender=Masc|Number=Sing	7	obl	_	_
+11	de	de	ADP	_	_	12	case	_	_
+12	pré-natal	pré-natal	NOUN	_	Number=Sing	10	nmod	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -11005,8 +11849,14 @@
 2	ureteres	ureter	NOUN	_	Gender=Masc|Number=Plur	0	root	_	_
 3	e	e	CCONJ	_	_	4	cc	_	_
 4	vias	via	NOUN	_	Gender=Fem|Number=Plur	2	conj	_	_
-5	biliares	biliar	ADJ	_	Number=Plur	4	amod	_	SpaceAfter=No
-6	.	.	PUNCT	_	_	2	punct	_	SpaceAfter=No
+5	biliares.	biliares.	ADJ	_	Number=Plur	4	amod	_	_
+
+# sent_id = revalida_2012_q049-s20
+# text = pancreática e pneumoperitôneo.
+1	pancreática	pancreático	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	e	e	CCONJ	_	_	3	cc	_	_
+3	pneumoperitôneo	pneumoperitôneo	NOUN	_	Gender=Masc|Number=Sing	1	conj	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -11218,7 +12068,19 @@
 18	de	de	ADP	_	_	20	case	_	_
 19	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	20	det	_	_
 20	massa	massa	NOUN	_	Gender=Fem|Number=Sing	17	nmod	_	SpaceAfter=No
-21	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q050-s10
+# text = Solicitar tomografia abdominal de urgência para esclarecimento diagnóstico.
+1	Solicitar	solicitar	VERB	_	VerbForm=Inf	0	root	_	_
+2	tomografia	tomografia	NOUN	_	Gender=Fem|Number=Sing	1	obj	_	_
+3	abdominal	abdominal	ADJ	_	Number=Sing	2	amod	_	_
+4	de	de	ADP	_	_	5	case	_	_
+5	urgência	urgência	NOUN	_	Gender=Fem|Number=Sing	2	nmod	_	_
+6	para	para	ADP	_	_	7	case	_	_
+7	esclarecimento	esclarecimento	NOUN	_	Gender=Masc|Number=Sing	1	obl	_	_
+8	diagnóstico	diagnóstico	ADJ	_	Gender=Masc|Number=Sing	7	amod	_	SpaceAfter=No
+9	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -11415,7 +12277,34 @@
 16	supina	supino	ADJ	_	Gender=Fem|Number=Sing	15	amod	_	_
 17	quando	quando	SCONJ	_	_	18	mark	_	_
 18	desperta	despertar	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	11	advcl	_	SpaceAfter=No
-19	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q051-s10
+# text = tranquilizar a família e orientar para as diferenças normais de crescimento e desenvolvimento entre crianças, dentro da faixa de normalidade.
+1	tranquilizar	tranquilizar	VERB	_	VerbForm=Inf	0	root	_	_
+2	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	3	det	_	_
+3	família	família	NOUN	_	Gender=Fem|Number=Sing	1	obj	_	_
+4	e	e	CCONJ	_	_	5	cc	_	_
+5	orientar	orientar	VERB	_	VerbForm=Inf	1	conj	_	_
+6	para	para	ADP	_	_	8	case	_	_
+7	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	8	det	_	_
+8	diferenças	diferença	NOUN	_	Gender=Fem|Number=Plur	5	obl	_	_
+9	normais	normal	ADJ	_	Number=Plur	8	amod	_	_
+10	de	de	ADP	_	_	11	case	_	_
+11	crescimento	crescimento	NOUN	_	Gender=Masc|Number=Sing	8	nmod	_	_
+12	e	e	CCONJ	_	_	13	cc	_	_
+13	desenvolvimento	desenvolvimento	NOUN	_	Gender=Masc|Number=Sing	11	conj	_	_
+14	entre	entre	ADP	_	_	15	case	_	_
+15	crianças	criança	NOUN	_	Gender=Fem|Number=Plur	8	nmod	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	17	punct	_	_
+17	dentro	dentro	ADV	_	_	5	advmod	_	_
+18-19	da	_	_	_	_	_	_	_	_
+18	de	de	ADP	_	_	20	case	_	_
+19	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	20	det	_	_
+20	faixa	faixa	NOUN	_	Number=Sing	17	obl	_	_
+21	de	de	ADP	_	_	22	case	_	_
+22	normalidade	normalidade	NOUN	_	Gender=Fem|Number=Sing	20	nmod	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -11533,8 +12422,16 @@
 
 # sent_id = revalida_2012_q052-s07
 # text = amitriptilina.
-1	amitriptilina	amitriptilino	NOUN	_	Gender=Fem|Number=Sing	0	root	_	SpaceAfter=No
-2	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+1	amitriptilina.	amitriptilina.	NOUN	_	_	0	root	_	_
+
+# sent_id = revalida_2012_q052-s08
+# text = inibidores da mono-amino-oxidase.
+1	inibidores	inibidor	NOUN	_	Gender=Masc|Number=Plur	0	root	_	_
+2-3	da	_	_	_	_	_	_	_	_
+2	de	de	ADP	_	_	4	case	_	_
+3	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	4	det	_	_
+4	mono-amino-oxidase	mono-amino-oxidase	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -11697,7 +12594,26 @@
 10	ressonância	ressonância	NOUN	_	Gender=Fem|Number=Sing	8	conj	_	_
 11	nuclear	nuclear	ADJ	_	Number=Sing	10	amod	_	_
 12	magnética	magnético	ADJ	_	Gender=Fem|Number=Sing	10	amod	_	SpaceAfter=No
-13	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q053-s09
+# text = Repetir imediatamente a colpocitologia e encaminhar a paciente para colposcopia se o exame continuar alterado.
+1	Repetir	repetir	VERB	_	VerbForm=Inf	0	root	_	_
+2	imediatamente	imediatamente	ADV	_	_	1	advmod	_	_
+3	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	4	det	_	_
+4	colpocitologia	colpocitologia	NOUN	_	Gender=Fem|Number=Sing	1	obj	_	_
+5	e	e	CCONJ	_	_	6	cc	_	_
+6	encaminhar	encaminhar	VERB	_	VerbForm=Inf	1	conj	_	_
+7	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	8	det	_	_
+8	paciente	paciente	NOUN	_	Number=Sing	6	obj	_	_
+9	para	para	ADP	_	_	10	case	_	_
+10	colposcopia	colposcopia	NOUN	_	Gender=Fem|Number=Sing	6	obl	_	_
+11	se	se	SCONJ	_	_	14	mark	_	_
+12	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	13	det	_	_
+13	exame	exame	NOUN	_	Gender=Masc|Number=Sing	14	nsubj	_	_
+14	continuar	continuar	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin	6	advcl	_	_
+15	alterado	alterado	ADJ	_	Gender=Masc|Number=Sing|VerbForm=Part	14	xcomp	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -11872,8 +12788,27 @@
 5	encaminhamento	encaminhamento	NOUN	_	Gender=Masc|Number=Sing	1	conj	_	_
 6	para	para	ADP	_	_	7	case	_	_
 7	internação	internação	NOUN	_	Gender=Fem|Number=Sing	5	nmod	_	_
-8	hospitalar	hospitalar	ADJ	_	Number=Sing	7	amod	_	SpaceAfter=No
-9	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+8	hospitalar.	hospitalar.	ADJ	_	Number=Sing	7	amod	_	_
+
+# sent_id = revalida_2012_q054-s08
+# text = desnutrição calórica moderada e monitoramento do peso na Unidade Básica de Saúde.
+1	desnutrição	desnutrição	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	calórica	calórico	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	_
+3	moderada	moderado	ADJ	_	Gender=Fem|Number=Sing|VerbForm=Part	1	amod	_	_
+4	e	e	CCONJ	_	_	5	cc	_	_
+5	monitoramento	monitoramento	NOUN	_	Gender=Masc|Number=Sing	1	conj	_	_
+6-7	do	_	_	_	_	_	_	_	_
+6	de	de	ADP	_	_	8	case	_	_
+7	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	8	det	_	_
+8	peso	peso	NOUN	_	Gender=Masc|Number=Sing	5	nmod	_	_
+9-10	na	_	_	_	_	_	_	_	_
+9	em	em	ADP	_	_	11	case	_	_
+10	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	11	det	_	_
+11	Unidade	Unidade	PROPN	_	_	5	nmod	_	_
+12	Básica	Básica	PROPN	_	_	11	flat:name	_	_
+13	de	de	ADP	_	_	14	case	_	_
+14	Saúde	Saúde	PROPN	_	_	11	flat:name	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -12065,7 +13000,20 @@
 7	de	de	ADP	_	_	9	case	_	_
 8	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	9	det	_	_
 9	vias	via	NOUN	_	Gender=Fem|Number=Plur	6	nmod	_	_
-10	aéreas	aéreo	ADJ	_	Gender=Fem|Number=Plur	9	amod	_	SpaceAfter=No
+10	aéreas.	aéreao	ADJ	_	Gender=Fem|Number=Plur	9	amod	_	_
+
+# sent_id = revalida_2012_q055-s10
+# text = a monitorização de pressão arterial pulmonar para orientar reposição volêmica.
+1	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	2	det	_	_
+2	monitorização	monitorização	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+3	de	de	ADP	_	_	4	case	_	_
+4	pressão	pressão	NOUN	_	Gender=Fem|Number=Sing	2	nmod	_	_
+5	arterial	arterial	ADJ	_	Number=Sing	4	amod	_	_
+6	pulmonar	pulmonar	ADJ	_	Number=Sing	4	amod	_	_
+7	para	para	ADP	_	_	8	mark	_	_
+8	orientar	orientar	VERB	_	VerbForm=Inf	2	acl	_	_
+9	reposição	reposição	NOUN	_	Gender=Fem|Number=Sing	8	obj	_	_
+10	volêmica	volêmico	ADJ	_	Gender=Fem|Number=Sing	9	amod	_	SpaceAfter=No
 11	.	.	PUNCT	_	_	2	punct	_	SpaceAfter=No
 
 # newdoc
@@ -12273,7 +13221,43 @@
 29	por	por	ADP	_	_	31	case	_	_
 30	7	7	NUM	_	NumType=Card	31	nummod	_	_
 31	meses	mês	NOUN	_	Gender=Masc|Number=Plur	26	nmod	_	SpaceAfter=No
-32	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+32	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q056-s07
+# text = substituição do esquema terapêutico da tuberculose para Estreptomicina + Etambutol + Linesolida + Pirazinamida + Terizidona por 2 meses e Etambutol + Linesolida + Terizidona por 4 meses.
+1	substituição	substituição	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2-3	do	_	_	_	_	_	_	_	_
+2	de	de	ADP	_	_	4	case	_	_
+3	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	4	det	_	_
+4	esquema	esquema	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	_
+5	terapêutico	terapêutico	ADJ	_	Gender=Masc|Number=Sing	4	amod	_	_
+6-7	da	_	_	_	_	_	_	_	_
+6	de	de	ADP	_	_	8	case	_	_
+7	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	8	det	_	_
+8	tuberculose	tuberculose	NOUN	_	Gender=Fem|Number=Sing	4	nmod	_	_
+9	para	para	ADP	_	_	10	case	_	_
+10	Estreptomicina	Estreptomicina	PROPN	_	_	1	nmod	_	_
+11	+	+	PUNCT	_	_	12	punct	_	_
+12	Etambutol	Etambutol	PROPN	_	_	10	conj	_	_
+13	+	+	PUNCT	_	_	14	punct	_	_
+14	Linesolida	Linesolida	PROPN	_	_	10	conj	_	_
+15	+	+	PUNCT	_	_	16	punct	_	_
+16	Pirazinamida	Pirazinamida	PROPN	_	_	10	conj	_	_
+17	+	+	PUNCT	_	_	18	punct	_	_
+18	Terizidona	Terizidona	PROPN	_	_	10	conj	_	_
+19	por	por	ADP	_	_	21	case	_	_
+20	2	2	NUM	_	NumType=Card	21	nummod	_	_
+21	meses	mês	NOUN	_	Gender=Masc|Number=Plur	1	nmod	_	_
+22	e	e	CCONJ	_	_	23	cc	_	_
+23	Etambutol	Etambutol	PROPN	_	_	10	conj	_	_
+24	+	+	SYM	_	_	25	punct	_	_
+25	Linesolida	Linesolida	PROPN	_	_	23	nmod	_	_
+26	+	+	SYM	_	_	27	punct	_	_
+27	Terizidona	Terizidona	PROPN	_	_	23	conj	_	_
+28	por	por	ADP	_	_	30	case	_	_
+29	4	4	NUM	_	NumType=Card	30	nummod	_	_
+30	meses	mês	NOUN	_	Gender=Masc|Number=Plur	23	nmod	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -12435,6 +13419,25 @@
 13	;	;	PUNCT	_	_	14	punct	_	_
 14	notificar	notificar	VERB	_	VerbForm=Inf	1	conj	_	_
 15	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	16	det	_	_
+16	caso.	caso.	NOUN	_	Gender=Masc|Number=Sing	14	obj	_	_
+
+# sent_id = revalida_2012_q057-s08
+# text = prescrever rifampicina; fazer compressas mornas e incisão para facilitar a drenagem; notificar o caso.
+1	prescrever	prescrever	VERB	_	VerbForm=Inf	0	root	_	_
+2	rifampicina	rifampicina	NOUN	_	Gender=Fem|Number=Sing	1	obj	_	SpaceAfter=No
+3	;	;	PUNCT	_	_	4	punct	_	_
+4	fazer	fazer	VERB	_	VerbForm=Inf	1	conj	_	_
+5	compressas	compressa	NOUN	_	Gender=Fem|Number=Plur	4	obj	_	_
+6	mornas	morno	ADJ	_	Gender=Fem|Number=Plur	5	amod	_	_
+7	e	e	CCONJ	_	_	8	cc	_	_
+8	incisão	incisão	NOUN	_	Gender=Fem|Number=Sing	5	conj	_	_
+9	para	para	ADP	_	_	10	mark	_	_
+10	facilitar	facilitar	VERB	_	VerbForm=Inf	4	advcl	_	_
+11	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	12	det	_	_
+12	drenagem	drenagem	NOUN	_	Gender=Fem|Number=Sing	10	obj	_	SpaceAfter=No
+13	;	;	PUNCT	_	_	14	punct	_	_
+14	notificar	notificar	VERB	_	VerbForm=Inf	1	conj	_	_
+15	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	16	det	_	_
 16	caso	caso	NOUN	_	Gender=Masc|Number=Sing	14	obj	_	SpaceAfter=No
 17	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
@@ -12552,7 +13555,19 @@
 2	balanceada	balanceado	ADJ	_	Gender=Fem|Number=Sing|VerbForm=Part	1	amod	_	_
 3	e	e	CCONJ	_	_	4	cc	_	_
 4	estrogenioterapia	estrogenioterapia	NOUN	_	Gender=Fem|Number=Sing	1	conj	_	SpaceAfter=No
-5	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q058-s07
+# text = Atividade física e inibidores das prostaglandinas.
+1	Atividade	atividade	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	física	físico	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	_
+3	e	e	CCONJ	_	_	4	cc	_	_
+4	inibidores	inibidor	NOUN	_	Gender=Masc|Number=Plur	1	conj	_	_
+5-6	das	_	_	_	_	_	_	_	_
+5	de	de	ADP	_	_	7	case	_	_
+6	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	7	det	_	_
+7	prostaglandinas	prostaglandina	NOUN	_	Gender=Fem|Number=Plur	4	nmod	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -12715,6 +13730,21 @@
 9	de	de	ADP	_	_	11	case	_	_
 10	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	11	det	_	_
 11	refeições	refeição	NOUN	_	Gender=Fem|Number=Plur	8	nmod	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q059-s10
+# text = realizar teste não invasivo para detecção de *Helicobacter Pylori*.
+1	realizar	realizar	VERB	_	VerbForm=Inf	0	root	_	_
+2	teste	teste	NOUN	_	Gender=Masc|Number=Sing	1	obj	_	_
+3	não	não	ADV	_	_	4	advmod	_	_
+4	invasivo	invasivo	ADJ	_	Gender=Masc|Number=Sing	2	amod	_	_
+5	para	para	ADP	_	_	6	case	_	_
+6	detecção	detecção	NOUN	_	Gender=Fem|Number=Sing	2	nmod	_	_
+7	de	de	ADP	_	_	9	case	_	_
+8	*	*	PUNCT	_	_	9	punct	_	SpaceAfter=No
+9	Helicobacter	Helicobacter	PROPN	_	_	6	nmod	_	_
+10	Pylori	Pylori	PROPN	_	_	9	flat:name	_	SpaceAfter=No
+11	*	*	PUNCT	_	_	9	punct	_	SpaceAfter=No
 12	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
@@ -12885,7 +13915,16 @@
 2	congênito	congênito	ADJ	_	Gender=Masc|Number=Sing	1	amod	_	_
 3	de	de	ADP	_	_	4	case	_	_
 4	colédoco	colédoco	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	SpaceAfter=No
-5	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q060-s08
+# text = hepatite neonatal provavelmente por citomegalovírus.
+1	hepatite	hepatite	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	neonatal	neonatal	ADJ	_	Number=Sing	1	amod	_	_
+3	provavelmente	provavelmente	ADV	_	_	1	advmod	_	_
+4	por	por	ADP	_	_	5	case	_	_
+5	citomegalovírus	citomegalovírus	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -13223,8 +14262,17 @@
 # text = estado confusional agudo.
 1	estado	estado	NOUN	_	Gender=Masc|Number=Sing	0	root	_	_
 2	confusional	confusional	ADJ	_	Number=Sing	1	amod	_	_
-3	agudo	agudo	ADJ	_	Gender=Masc|Number=Sing	1	amod	_	SpaceAfter=No
-4	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+3	agudo.	agudo.	ADJ	_	Gender=Masc|Number=Sing	1	amod	_	_
+
+# sent_id = revalida_2012_q061-s21
+# text = demência por déficit de Vit B12.
+1	demência	demência	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	por	por	ADP	_	_	3	case	_	_
+3	déficit	déficit	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	_
+4	de	de	ADP	_	_	5	case	_	_
+5	Vit	Vit	PROPN	_	_	3	nmod	_	_
+6	B12	B12	PROPN	_	_	5	flat:name	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -13430,7 +14478,18 @@
 8	mg/	mg/	NOUN	_	Gender=Masc	5	obl	_	SpaceAfter=No
 9	kg/	kg/	ADP	_	_	10	case	_	SpaceAfter=No
 10	dia	dia	NOUN	_	Gender=Masc|Number=Sing	8	nmod	_	SpaceAfter=No
-11	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q062-s09
+# text = urinálise evidenciando hematúria, leucocitúria e proteinúria.
+1	urinálise	urinálise	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	evidenciando	evidenciar	VERB	_	VerbForm=Ger	1	acl	_	_
+3	hematúria	hematúria	NOUN	_	Gender=Fem|Number=Sing	2	obj	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	5	punct	_	_
+5	leucocitúria	leucocitúria	NOUN	_	Gender=Fem|Number=Sing	3	conj	_	_
+6	e	e	CCONJ	_	_	7	cc	_	_
+7	proteinúria	proteinúria	NOUN	_	Gender=Fem|Number=Sing	3	conj	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -13642,7 +14701,53 @@
 42	física	físico	ADJ	_	Gender=Fem|Number=Sing	41	amod	_	_
 43	e	e	CCONJ	_	_	44	cc	_	_
 44	emocional	emocional	ADJ	_	Number=Sing	42	conj	_	SpaceAfter=No
-45	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+45	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q063-s07
+# text = Acolher a paciente e prestar atendimento com apoio de equipe multidisciplinar, com reparação das lesões, medidas de profilaxia de doenças sexualmente transmissíveis e gestação, acompanhamento psicológico e orientação quanto ao registro de boletim de ocorrência.
+1	Acolher	acolher	VERB	_	VerbForm=Inf	0	root	_	_
+2	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	3	det	_	_
+3	paciente	paciente	NOUN	_	Number=Sing	1	obj	_	_
+4	e	e	CCONJ	_	_	5	cc	_	_
+5	prestar	prestar	VERB	_	VerbForm=Inf	1	conj	_	_
+6	atendimento	atendimento	NOUN	_	Gender=Masc|Number=Sing	5	obj	_	_
+7	com	com	ADP	_	_	8	case	_	_
+8	apoio	apoio	NOUN	_	Gender=Masc|Number=Sing	5	obl	_	_
+9	de	de	ADP	_	_	10	case	_	_
+10	equipe	equipe	NOUN	_	Gender=Fem|Number=Sing	8	nmod	_	_
+11	multidisciplinar	multidisciplinar	ADJ	_	Number=Sing	10	amod	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	14	punct	_	_
+13	com	com	ADP	_	_	14	case	_	_
+14	reparação	reparação	NOUN	_	Gender=Fem|Number=Sing	8	nmod	_	_
+15-16	das	_	_	_	_	_	_	_	_
+15	de	de	ADP	_	_	17	case	_	_
+16	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	17	det	_	_
+17	lesões	lesão	NOUN	_	Gender=Fem|Number=Plur	14	nmod	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	19	punct	_	_
+19	medidas	medida	NOUN	_	Gender=Fem|Number=Plur	14	conj	_	_
+20	de	de	ADP	_	_	21	case	_	_
+21	profilaxia	profilaxia	NOUN	_	Gender=Fem|Number=Sing	19	nmod	_	_
+22	de	de	ADP	_	_	23	case	_	_
+23	doenças	doença	NOUN	_	Gender=Fem|Number=Plur	21	nmod	_	_
+24	sexualmente	sexualmente	ADV	_	_	25	advmod	_	_
+25	transmissíveis	transmissível	ADJ	_	Number=Plur	23	amod	_	_
+26	e	e	CCONJ	_	_	27	cc	_	_
+27	gestação	gestação	NOUN	_	Gender=Fem|Number=Sing	23	conj	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	29	punct	_	_
+29	acompanhamento	acompanhamento	NOUN	_	Gender=Masc|Number=Sing	14	conj	_	_
+30	psicológico	psicológico	ADJ	_	Gender=Masc|Number=Sing	29	amod	_	_
+31	e	e	CCONJ	_	_	32	cc	_	_
+32	orientação	orientação	NOUN	_	Gender=Fem|Number=Sing	14	conj	_	_
+33	quanto	quanto	ADV	_	ExtPos=ADP	36	case	_	_
+34-35	ao	_	_	_	_	_	_	_	_
+34	a	a	ADP	_	_	33	fixed	_	_
+35	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	36	det	_	_
+36	registro	registro	NOUN	_	Gender=Masc|Number=Sing	32	nmod	_	_
+37	de	de	ADP	_	_	38	case	_	_
+38	boletim	boletim	NOUN	_	Gender=Masc|Number=Sing	36	nmod	_	_
+39	de	de	ADP	_	_	40	case	_	_
+40	ocorrência	ocorrência	NOUN	_	Gender=Fem|Number=Sing	38	nmod	_	SpaceAfter=No
+41	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -13887,7 +14992,18 @@
 3	por	por	ADP	_	_	4	case	_	_
 4	doença	doença	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	_
 5	reumática	reumático	ADJ	_	Gender=Fem|Number=Sing	4	amod	_	SpaceAfter=No
-6	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q064-s12
+# text = Reação por imunocomplexos da hanseníase.
+1	Reação	reação	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	por	por	ADP	_	_	3	case	_	_
+3	imunocomplexos	imunocomplexo	NOUN	_	Gender=Masc|Number=Plur	1	nmod	_	_
+4-5	da	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	6	case	_	_
+5	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	6	det	_	_
+6	hanseníase	hanseníase	NOUN	_	Gender=Fem|Number=Sing	3	nmod	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -14073,7 +15189,17 @@
 4	trombosadas	trombosar	ADJ	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	3	amod	_	_
 5	não	não	ADV	_	_	6	advmod	_	_
 6	especificadas	especificado	ADJ	_	Gender=Fem|Number=Plur|VerbForm=Part	3	amod	_	SpaceAfter=No
-7	.	.	PUNCT	_	_	3	punct	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	3	punct	_	_
+
+# sent_id = revalida_2012_q065-s09
+# text = I84.8-Hemorroidas não especificadas com outras complicações.
+1	I84.8-Hemorroidas	i84.8-hemorroidas	PROPN	_	_	0	root	_	_
+2	não	não	ADV	_	_	3	advmod	_	_
+3	especificadas	especificar	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	1	acl	_	_
+4	com	com	ADP	_	_	6	case	_	_
+5	outras	outro	DET	_	Gender=Fem|Number=Plur|PronType=Ind	6	det	_	_
+6	complicações	complicação	NOUN	_	Gender=Fem|Number=Plur	3	obl	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -14594,7 +15720,38 @@
 2	anti-inflamatórios	anti-inflamatório	NOUN	_	Gender=Masc|Number=Plur	1	obj	_	_
 3	não	não	ADV	_	_	4	advmod	_	_
 4	hormonais	hormonal	ADJ	_	Number=Plur	2	amod	_	SpaceAfter=No
-5	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q066-s18
+# text = radiografia de tórax, cultura de orofaringe e anticorpo antiestreptolisina O.
+1	radiografia	radiografia	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	de	de	ADP	_	_	3	case	_	_
+3	tórax	tórax	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	5	punct	_	_
+5	cultura	cultura	NOUN	_	Gender=Fem|Number=Sing	1	conj	_	_
+6	de	de	ADP	_	_	7	case	_	_
+7	orofaringe	orofaringe	NOUN	_	Gender=Fem|Number=Sing	5	nmod	_	_
+8	e	e	CCONJ	_	_	9	cc	_	_
+9	anticorpo	anticorpo	NOUN	_	Gender=Masc|Number=Sing	1	conj	_	_
+10	antiestreptolisina	antiestreptolisino	ADJ	_	Gender=Fem|Number=Sing	9	amod	_	_
+11	O	O	PROPN	_	_	9	nmod	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q066-s19
+# text = Iniciar anti-inflamatório não esteroide para controle da febre e artrite.
+1	Iniciar	iniciar	VERB	_	VerbForm=Inf	0	root	_	_
+2	anti-inflamatório	anti-inflamatório	NOUN	_	Gender=Masc|Number=Sing	1	obj	_	_
+3	não	não	ADV	_	_	4	advmod	_	_
+4	esteroide	esteroide	ADJ	_	Number=Sing	2	amod	_	_
+5	para	para	ADP	_	_	6	case	_	_
+6	controle	controle	NOUN	_	Gender=Masc|Number=Sing	1	obl	_	_
+7-8	da	_	_	_	_	_	_	_	_
+7	de	de	ADP	_	_	9	case	_	_
+8	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	9	det	_	_
+9	febre	febre	NOUN	_	Gender=Fem|Number=Sing	6	nmod	_	_
+10	e	e	CCONJ	_	_	11	cc	_	_
+11	artrite	artrite	NOUN	_	Gender=Fem|Number=Sing	9	conj	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -14871,7 +16028,52 @@
 21	suspender	suspender	VERB	_	VerbForm=Inf	1	conj	_	_
 22	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	23	det	_	_
 23	alimentação	alimentação	NOUN	_	Gender=Fem|Number=Sing	21	obj	_	SpaceAfter=No
-24	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q067-s10
+# text = Após 2 horas de instituída a terapia com soro de reidratação oral, se o peso da criança for estável e o sinal da prega desaparecer muito lentamente, iniciar hidratação venosa; manter o aleitamento materno.
+1	Após	após	ADP	_	_	3	case	_	_
+2	2	2	NUM	_	NumType=Card	3	nummod	_	_
+3	horas	hora	NOUN	_	Gender=Fem|Number=Plur	32	obl	_	_
+4	de	de	ADP	_	_	5	mark	_	_
+5	instituída	instituir	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	3	acl	_	_
+6	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	7	det	_	_
+7	terapia	terapia	NOUN	_	Gender=Fem|Number=Sing	5	nsubj:pass	_	_
+8	com	com	ADP	_	_	9	case	_	_
+9	soro	soro	NOUN	_	Gender=Masc|Number=Sing	7	nmod	_	_
+10	de	de	ADP	_	_	11	case	_	_
+11	reidratação	reidratação	NOUN	_	Gender=Fem|Number=Sing	9	nmod	_	_
+12	oral	oral	ADJ	_	Number=Sing	11	amod	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	3	punct	_	_
+14	se	se	SCONJ	_	_	21	mark	_	_
+15	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	16	det	_	_
+16	peso	peso	NOUN	_	Gender=Masc|Number=Sing	21	nsubj	_	_
+17-18	da	_	_	_	_	_	_	_	_
+17	de	de	ADP	_	_	19	case	_	_
+18	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	19	det	_	_
+19	criança	criança	NOUN	_	Gender=Fem|Number=Sing	16	nmod	_	_
+20	for	ser	AUX	_	Mood=Sub|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin	21	cop	_	_
+21	estável	estável	ADJ	_	Number=Sing	32	advcl	_	_
+22	e	e	CCONJ	_	_	28	cc	_	_
+23	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	24	det	_	_
+24	sinal	sinal	NOUN	_	Gender=Masc|Number=Sing	28	nsubj	_	_
+25-26	da	_	_	_	_	_	_	_	_
+25	de	de	ADP	_	_	27	case	_	_
+26	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	27	det	_	_
+27	prega	prega	NOUN	_	Gender=Fem|Number=Sing	24	nmod	_	_
+28	desaparecer	desaparecer	VERB	_	Number=Sing|Person=3|VerbForm=Inf	21	conj	_	_
+29	muito	muito	ADV	_	_	30	advmod	_	_
+30	lentamente	lentamente	ADV	_	_	28	advmod	_	SpaceAfter=No
+31	,	,	PUNCT	_	_	21	punct	_	_
+32	iniciar	iniciar	VERB	_	VerbForm=Inf	0	root	_	_
+33	hidratação	hidratação	NOUN	_	Gender=Fem|Number=Sing	32	obj	_	_
+34	venosa	venoso	ADJ	_	Gender=Fem|Number=Sing	33	amod	_	SpaceAfter=No
+35	;	;	PUNCT	_	_	36	punct	_	_
+36	manter	manter	VERB	_	VerbForm=Inf	32	conj	_	_
+37	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	38	det	_	_
+38	aleitamento	aleitamento	NOUN	_	Gender=Masc|Number=Sing	36	obj	_	_
+39	materno	materno	ADJ	_	Gender=Masc|Number=Sing	38	amod	_	SpaceAfter=No
+40	.	.	PUNCT	_	_	32	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -15115,7 +16317,40 @@
 19	horas	hora	NOUN	_	Gender=Fem|Number=Plur	14	obl	_	_
 20	de	de	ADP	_	_	21	case	_	_
 21	hidratação	hidratação	NOUN	_	Gender=Fem|Number=Sing	19	nmod	_	SpaceAfter=No
-22	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q068-s08
+# text = notificar a Vigilância Epidemiológica e indicar tratamento ambulatorial com hidratação oral, antitérmicos e analgésicos, pois se trata de caso grave de febre hemorrágica da dengue.
+1	notificar	notificar	VERB	_	VerbForm=Inf	0	root	_	_
+2	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	3	det	_	_
+3	Vigilância	Vigilância	PROPN	_	_	1	obj	_	_
+4	Epidemiológica	Epidemiológica	PROPN	_	_	3	flat:name	_	_
+5	e	e	CCONJ	_	_	6	cc	_	_
+6	indicar	indicar	VERB	_	VerbForm=Inf	1	conj	_	_
+7	tratamento	tratamento	NOUN	_	Gender=Masc|Number=Sing	6	obj	_	_
+8	ambulatorial	ambulatorial	ADJ	_	Number=Sing	7	amod	_	_
+9	com	com	ADP	_	_	10	case	_	_
+10	hidratação	hidratação	NOUN	_	Gender=Fem|Number=Sing	7	nmod	_	_
+11	oral	oral	ADJ	_	Number=Sing	10	amod	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	13	punct	_	_
+13	antitérmicos	antitérmico	ADJ	_	Gender=Masc|Number=Plur	11	conj	_	_
+14	e	e	CCONJ	_	_	15	cc	_	_
+15	analgésicos	analgésico	ADJ	_	Gender=Masc|Number=Plur	11	conj	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	19	punct	_	_
+17	pois	pois	SCONJ	_	_	19	mark	_	_
+18	se	se	PRON	_	Case=Acc|Person=3|PronType=Prs	19	expl:impers	_	_
+19	trata	tratar	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	1	advcl	_	_
+20	de	de	ADP	_	_	21	case	_	_
+21	caso	caso	NOUN	_	Gender=Masc|Number=Sing	19	obl	_	_
+22	grave	grave	ADJ	_	Number=Sing	21	amod	_	_
+23	de	de	ADP	_	_	24	case	_	_
+24	febre	febre	NOUN	_	Gender=Fem|Number=Sing	21	nmod	_	_
+25	hemorrágica	hemorrágico	ADJ	_	Gender=Fem|Number=Sing	24	amod	_	_
+26-27	da	_	_	_	_	_	_	_	_
+26	de	de	ADP	_	_	28	case	_	_
+27	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	28	det	_	_
+28	dengue	dengue	NOUN	_	Gender=Fem|Number=Sing	24	nmod	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -15267,7 +16502,14 @@
 # text = Penicilina benzatina.
 1	Penicilina	penicilina	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
 2	benzatina	benzatino	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	SpaceAfter=No
-3	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+3	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q069-s09
+# text = Sulfametoxazol/Trimpetropim.
+1	Sulfametoxazol	sulfametoxazol	NOUN	_	Gender=Masc|Number=Sing	0	root	_	SpaceAfter=No
+2	/	/	PUNCT	_	_	3	punct	_	SpaceAfter=No
+3	Trimpetropim	Trimpetropim	PROPN	_	_	1	conj	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -15647,7 +16889,42 @@
 9	por	por	ADP	_	_	10	case	_	_
 10	tempo	tempo	NOUN	_	Gender=Masc|Number=Sing	4	nmod	_	_
 11	indefinido	indefinido	ADJ	_	Gender=Masc|Number=Sing|VerbForm=Part	10	amod	_	SpaceAfter=No
-12	.	.	PUNCT	_	_	4	punct	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	4	punct	_	_
+
+# sent_id = revalida_2012_q070-s17
+# text = Reiniciar tratamento com IBP, utilizando o dobro da dose por seis semanas.
+1	Reiniciar	reiniciar	VERB	_	VerbForm=Inf	0	root	_	_
+2	tratamento	tratamento	NOUN	_	Gender=Masc|Number=Sing	1	obj	_	_
+3	com	com	ADP	_	_	4	case	_	_
+4	IBP	IBP	PROPN	_	_	2	nmod	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	6	punct	_	_
+6	utilizando	utilizar	VERB	_	VerbForm=Ger	1	advcl	_	_
+7	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	8	det	_	_
+8	dobro	dobro	NOUN	_	Gender=Masc|Number=Sing	6	obj	_	_
+9-10	da	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	11	case	_	_
+10	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	11	det	_	_
+11	dose	dose	NOUN	_	Gender=Fem|Number=Sing	8	nmod	_	_
+12	por	por	ADP	_	_	14	case	_	_
+13	seis	seis	NUM	_	NumType=Card	14	nummod	_	_
+14	semanas	semana	NOUN	_	Gender=Fem|Number=Plur	6	obl	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q070-s18
+# text = Após esse período, tratamento de manutenção com IBP por tempo indefinido.
+1	Após	após	ADP	_	_	3	case	_	_
+2	esse	esse	DET	_	Gender=Masc|Number=Sing|PronType=Dem	3	det	_	_
+3	período	período	NOUN	_	Gender=Masc|Number=Sing	5	nmod	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	3	punct	_	_
+5	tratamento	tratamento	NOUN	_	Gender=Masc|Number=Sing	0	root	_	_
+6	de	de	ADP	_	_	7	case	_	_
+7	manutenção	manutenção	NOUN	_	Gender=Fem|Number=Sing	5	nmod	_	_
+8	com	com	ADP	_	_	9	case	_	_
+9	IBP	IBP	PROPN	_	_	5	nmod	_	_
+10	por	por	ADP	_	_	11	case	_	_
+11	tempo	tempo	NOUN	_	Gender=Masc|Number=Sing	5	nmod	_	_
+12	indefinido	indefinido	ADJ	_	Gender=Masc|Number=Sing|VerbForm=Part	11	amod	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	5	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -15811,7 +17088,20 @@
 3	citologia	citologia	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	_
 4	cérvico-vaginal	cérvico-vaginal	ADJ	_	Number=Sing	3	amod	_	_
 5	preventiva	preventivo	ADJ	_	Gender=Fem|Number=Sing	3	amod	_	SpaceAfter=No
-6	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q071-s11
+# text = Triagem para doenças sexualmente transmissíveis: anti HIV e VDRL.
+1	Triagem	triagem	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	para	para	ADP	_	_	3	case	_	_
+3	doenças	doença	NOUN	_	Gender=Fem|Number=Plur	1	nmod	_	_
+4	sexualmente	sexualmente	ADV	_	_	5	advmod	_	_
+5	transmissíveis	transmissível	ADJ	_	Number=Plur	3	amod	_	SpaceAfter=No
+6	:	:	PUNCT	_	_	7	punct	_	_
+7	anti	anti	NOUN	_	Gender=Masc|Number=Sing	3	appos	_	_
+8	HIV	HIV	PROPN	_	_	7	nmod	_	_
+9	e	e	CCONJ	_	_	10	cc	_	_
+10	VDRL.	VDRL.	PROPN	_	_	7	conj	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -16055,8 +17345,18 @@
 5	por	por	ADP	_	_	7	case	_	_
 6	provável	provável	ADJ	_	Number=Sing	7	amod	_	_
 7	hipertensão	hipertensão	NOUN	_	Gender=Fem|Number=Sing	4	nmod	_	_
-8	arterial	arterial	ADJ	_	Number=Sing	7	amod	_	SpaceAfter=No
-9	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+8	arterial.	arterial.	ADJ	_	Number=Sing	7	amod	_	_
+
+# sent_id = revalida_2012_q072-s12
+# text = cefaleia crônica recorrente por provável distúrbio psiquiátrico.
+1	cefaleia	cefaleia	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	crônica	crônico	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	_
+3	recorrente	recorrente	ADJ	_	Number=Sing	1	amod	_	_
+4	por	por	ADP	_	_	6	case	_	_
+5	provável	provável	ADJ	_	Number=Sing	6	amod	_	_
+6	distúrbio	distúrbio	NOUN	_	Gender=Masc|Number=Sing	3	obl	_	_
+7	psiquiátrico	psiquiátrico	ADJ	_	Gender=Masc|Number=Sing	6	amod	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -16271,6 +17571,14 @@
 2	de	de	ADP	_	_	3	case	_	_
 3	átrio	átrio	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	_
 4	esquerdo	esquerdo	ADJ	_	Gender=Masc|Number=Sing	3	amod	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q073-s12
+# text = hipertrofia de ventrículo esquerdo.
+1	hipertrofia	hipertrofia	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	de	de	ADP	_	_	3	case	_	_
+3	ventrículo	ventrículo	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	_
+4	esquerdo	esquerdo	ADJ	_	Gender=Masc|Number=Sing	3	amod	_	SpaceAfter=No
 5	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
@@ -16442,8 +17750,77 @@
 36	,	,	PUNCT	_	_	38	punct	_	_
 37	se	se	SCONJ	_	_	38	mark	_	_
 38	avaliarem	avaliar	VERB	_	Mood=Sub|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin	31	advcl	_	_
-39	necessário	necessário	ADJ	_	Gender=Masc|Number=Sing	38	xcomp	_	SpaceAfter=No
-40	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+39	necessário.	necessário.	NOUN	_	Gender=Masc|Number=Sing	38	obj	_	_
+
+# sent_id = revalida_2012_q074-s05
+# text = passam pela atuação das Comissões Intergestores Tripartite e Bipartite, instâncias de pactuação consensual entre os entes federativos para definição das regras da gestão compartilhada do SUS, que serão ouvidas nos anos de elaboração do Plano de Saúde e nos anos de realização das Conferências de Saúde.
+1	passam	passar	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
+2-3	pela	_	_	_	_	_	_	_	_
+2	por	por	ADP	_	_	4	case	_	_
+3	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	4	det	_	_
+4	atuação	atuação	NOUN	_	Gender=Fem|Number=Sing	1	obl	_	_
+5-6	das	_	_	_	_	_	_	_	_
+5	de	de	ADP	_	_	7	case	_	_
+6	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	7	det	_	_
+7	Comissões	Comissões	PROPN	_	_	4	nmod	_	_
+8	Intergestores	Intergestores	PROPN	_	_	7	flat:name	_	_
+9	Tripartite	Tripartite	PROPN	_	_	7	flat:name	_	_
+10	e	e	CCONJ	_	_	11	cc	_	_
+11	Bipartite	Bipartite	PROPN	_	_	7	conj	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	13	punct	_	_
+13	instâncias	instância	NOUN	_	Gender=Fem|Number=Plur	7	appos	_	_
+14	de	de	ADP	_	_	15	case	_	_
+15	pactuação	pactuação	NOUN	_	Gender=Fem|Number=Sing	13	nmod	_	_
+16	consensual	consensual	ADJ	_	Number=Sing	15	amod	_	_
+17	entre	entre	ADP	_	_	19	case	_	_
+18	os	o	DET	_	Definite=Def|Gender=Masc|Number=Plur|PronType=Art	19	det	_	_
+19	entes	ente	NOUN	_	Gender=Masc|Number=Plur	15	nmod	_	_
+20	federativos	federativo	ADJ	_	Gender=Masc|Number=Plur	19	amod	_	_
+21	para	para	ADP	_	_	22	case	_	_
+22	definição	definição	NOUN	_	Gender=Fem|Number=Sing	13	nmod	_	_
+23-24	das	_	_	_	_	_	_	_	_
+23	de	de	ADP	_	_	25	case	_	_
+24	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	25	det	_	_
+25	regras	regra	NOUN	_	Gender=Fem|Number=Plur	22	nmod	_	_
+26-27	da	_	_	_	_	_	_	_	_
+26	de	de	ADP	_	_	28	case	_	_
+27	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	28	det	_	_
+28	gestão	gestão	NOUN	_	Gender=Fem|Number=Sing	25	nmod	_	_
+29	compartilhada	compartilhado	ADJ	_	Gender=Fem|Number=Sing|VerbForm=Part	28	amod	_	_
+30-31	do	_	_	_	_	_	_	_	_
+30	de	de	ADP	_	_	32	case	_	_
+31	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	32	det	_	_
+32	SUS	SUS	PROPN	_	_	28	nmod	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	36	punct	_	_
+34	que	que	PRON	_	PronType=Rel	36	nsubj:pass	_	_
+35	serão	ser	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin	36	aux:pass	_	_
+36	ouvidas	ouvir	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	25	acl:relcl	_	_
+37-38	nos	_	_	_	_	_	_	_	_
+37	em	em	ADP	_	_	39	case	_	_
+38	os	o	DET	_	Definite=Def|Gender=Masc|Number=Plur|PronType=Art	39	det	_	_
+39	anos	ano	NOUN	_	Gender=Masc|Number=Plur	36	obl	_	_
+40	de	de	ADP	_	_	41	case	_	_
+41	elaboração	elaboração	NOUN	_	Gender=Fem|Number=Sing	39	nmod	_	_
+42-43	do	_	_	_	_	_	_	_	_
+42	de	de	ADP	_	_	44	case	_	_
+43	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	44	det	_	_
+44	Plano	Plano	PROPN	_	_	41	nmod	_	_
+45	de	de	ADP	_	_	46	case	_	_
+46	Saúde	Saúde	PROPN	_	_	44	flat:name	_	_
+47	e	e	CCONJ	_	_	50	cc	_	_
+48-49	nos	_	_	_	_	_	_	_	_
+48	em	em	ADP	_	_	50	case	_	_
+49	os	o	DET	_	Definite=Def|Gender=Masc|Number=Plur|PronType=Art	50	det	_	_
+50	anos	ano	NOUN	_	Gender=Masc|Number=Plur	39	conj	_	_
+51	de	de	ADP	_	_	52	case	_	_
+52	realização	realização	NOUN	_	Gender=Fem|Number=Sing	50	nmod	_	_
+53-54	das	_	_	_	_	_	_	_	_
+53	de	de	ADP	_	_	55	case	_	_
+54	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	55	det	_	_
+55	Conferências	Conferências	PROPN	_	_	52	nmod	_	_
+56	de	de	ADP	_	_	57	case	_	_
+57	Saúde	Saúde	PROPN	_	_	55	flat:name	_	SpaceAfter=No
+58	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -16652,7 +18029,14 @@
 3	de	de	ADP	_	_	5	case	_	_
 4	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	5	det	_	_
 5	abdome	abdome	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	SpaceAfter=No
-6	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q075-s13
+# text = Colangiopancreatografia retrógrada endoscópica.
+1	Colangiopancreatografia	colangiopancreatografia	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	retrógrada	retrógrado	ADJ	_	Gender=Fem|Number=Sing|VerbForm=Part	1	amod	_	_
+3	endoscópica	endoscópico	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -16771,7 +18155,12 @@
 # sent_id = revalida_2012_q076-s07
 # text = hiperostose cortical.
 1	hiperostose	hiperostose	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
-2	cortical	cortical	ADJ	_	Number=Sing	1	amod	_	SpaceAfter=No
+2	cortical.	cortical.	ADJ	_	Number=Sing	1	amod	_	_
+
+# sent_id = revalida_2012_q076-s08
+# text = injúria intencional.
+1	injúria	injúria	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	intencional	intencional	ADJ	_	Number=Sing	1	amod	_	SpaceAfter=No
 3	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
@@ -17053,7 +18442,34 @@
 15	a	a	ADP	_	_	17	case	_	_
 16	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	17	det	_	_
 17	22h	22h	NOUN	_	Gender=Fem|Number=Plur	12	obl	_	SpaceAfter=No
-18	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q077-s10
+# text = Aumentar as doses da insulina NPH antes do café da manhã e antes do jantar.
+1	Aumentar	aumentar	VERB	_	VerbForm=Inf	0	root	_	_
+2	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	3	det	_	_
+3	doses	dose	NOUN	_	Gender=Fem|Number=Plur	1	obj	_	_
+4-5	da	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	6	case	_	_
+5	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	6	det	_	_
+6	insulina	insulina	NOUN	_	Gender=Fem|Number=Sing	3	nmod	_	_
+7	NPH	NPH	PROPN	_	_	6	nmod	_	_
+8	antes	antes	ADV	_	_	1	advmod	_	_
+9-10	do	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	11	case	_	_
+10	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	11	det	_	_
+11	café	café	NOUN	_	Gender=Masc|Number=Sing	8	obl	_	_
+12-13	da	_	_	_	_	_	_	_	_
+12	de	de	ADP	_	_	14	case	_	_
+13	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	14	det	_	_
+14	manhã	manhã	NOUN	_	Gender=Fem|Number=Sing	11	nmod	_	_
+15	e	e	CCONJ	_	_	16	cc	_	_
+16	antes	antes	ADV	_	_	8	conj	_	_
+17-18	do	_	_	_	_	_	_	_	_
+17	de	de	ADP	_	_	19	case	_	_
+18	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	19	det	_	_
+19	jantar	jantar	NOUN	_	Gender=Masc|Number=Sing	16	obl	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -17302,6 +18718,27 @@
 14	de	de	ADP	_	_	16	case	_	_
 15	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	16	det	_	_
 16	mamas	mama	NOUN	_	Gender=Fem|Number=Plur	12	nmod	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q078-s12
+# text = Orientar a paciente a retornar em 12 meses para repetir o exame clínico das mamas.
+1	Orientar	orientar	VERB	_	VerbForm=Inf	0	root	_	_
+2	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	3	det	_	_
+3	paciente	paciente	NOUN	_	Number=Sing	1	obj	_	_
+4	a	a	ADP	_	_	5	mark	_	_
+5	retornar	retornar	VERB	_	VerbForm=Inf	1	xcomp	_	_
+6	em	em	ADP	_	_	8	case	_	_
+7	12	12	NUM	_	NumType=Card	8	nummod	_	_
+8	meses	mês	NOUN	_	Gender=Masc|Number=Plur	5	obl	_	_
+9	para	para	ADP	_	_	10	mark	_	_
+10	repetir	repetir	VERB	_	VerbForm=Inf	5	advcl	_	_
+11	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	12	det	_	_
+12	exame	exame	NOUN	_	Gender=Masc|Number=Sing	10	obj	_	_
+13	clínico	clínico	ADJ	_	Gender=Masc|Number=Sing	12	amod	_	_
+14-15	das	_	_	_	_	_	_	_	_
+14	de	de	ADP	_	_	16	case	_	_
+15	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	16	det	_	_
+16	mamas	mama	NOUN	_	Gender=Fem|Number=Plur	12	nmod	_	SpaceAfter=No
 17	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
@@ -17516,7 +18953,29 @@
 14	até	até	ADP	_	_	16	case	_	_
 15	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	16	det	_	_
 16	nascimento	nascimento	NOUN	_	Gender=Masc|Number=Sing	9	obl	_	SpaceAfter=No
-17	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q079-s09
+# text = Dar assistência ao trabalho de parto e administrar penicilina cristalina de 4/4 horas até o nascimento.
+1	Dar	dar	VERB	_	VerbForm=Inf	0	root	_	_
+2	assistência	assistência	NOUN	_	Gender=Fem|Number=Sing	1	obj	_	_
+3-4	ao	_	_	_	_	_	_	_	_
+3	a	a	ADP	_	_	5	case	_	_
+4	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	5	det	_	_
+5	trabalho	trabalho	NOUN	_	Gender=Masc|Number=Sing	1	obl	_	_
+6	de	de	ADP	_	_	7	case	_	_
+7	parto	parto	NOUN	_	Gender=Masc|Number=Sing	5	nmod	_	_
+8	e	e	CCONJ	_	_	9	cc	_	_
+9	administrar	administrar	VERB	_	VerbForm=Inf	1	conj	_	_
+10	penicilina	penicilina	NOUN	_	Gender=Fem|Number=Sing	9	obj	_	_
+11	cristalina	cristalino	ADJ	_	Gender=Fem|Number=Sing	10	amod	_	_
+12	de	de	ADP	_	_	14	case	_	_
+13	4/4	4/4	NUM	_	NumType=Card	14	nummod	_	_
+14	horas	hora	NOUN	_	Gender=Fem|Number=Plur	9	obl	_	_
+15	até	até	ADP	_	_	17	case	_	_
+16	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	17	det	_	_
+17	nascimento	nascimento	NOUN	_	Gender=Masc|Number=Sing	9	obl	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -17762,7 +19221,22 @@
 7	de	de	ADP	_	_	8	case	_	_
 8	clister	clister	NOUN	_	Gender=Masc|Number=Sing	6	nmod	_	_
 9	glicerinado	glicerinado	ADJ	_	Gender=Masc|Number=Sing|VerbForm=Part	8	amod	_	SpaceAfter=No
-10	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q080-s13
+# text = Hidratação vigorosa e antibioticoterapia para esterilização do trato intestinal.
+1	Hidratação	hidratação	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	vigorosa	vigoroso	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	_
+3	e	e	CCONJ	_	_	4	cc	_	_
+4	antibioticoterapia	antibioticoterapia	NOUN	_	Gender=Fem|Number=Sing	1	conj	_	_
+5	para	para	ADP	_	_	6	case	_	_
+6	esterilização	esterilização	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	_
+7-8	do	_	_	_	_	_	_	_	_
+7	de	de	ADP	_	_	9	case	_	_
+8	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	9	det	_	_
+9	trato	trato	NOUN	_	Gender=Masc|Number=Sing	6	nmod	_	_
+10	intestinal	intestinal	ADJ	_	Number=Sing	9	amod	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -18057,8 +19531,34 @@
 25	conflitos	conflito	NOUN	_	Gender=Masc|Number=Plur	23	obj	_	_
 26	que	que	PRON	_	PronType=Rel	27	nsubj	_	_
 27	possam	poder	VERB	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	25	acl:relcl	_	_
-28	surgir	surgir	VERB	_	VerbForm=Inf	27	xcomp	_	SpaceAfter=No
-29	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+28	surgir.	surgir.	VERB	_	VerbForm=Inf	27	xcomp	_	_
+
+# sent_id = revalida_2012_q081-s11
+# text = comunicar os pais da paciente, após explicar a ela os motivos que fundamentam a quebra do sigilo profissional.
+1	comunicar	comunicar	VERB	_	VerbForm=Inf	0	root	_	_
+2	os	o	DET	_	Definite=Def|Gender=Masc|Number=Plur|PronType=Art	3	det	_	_
+3	pais	pai	NOUN	_	Gender=Masc|Number=Plur	1	obj	_	_
+4-5	da	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	6	case	_	_
+5	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	6	det	_	_
+6	paciente	paciente	NOUN	_	Number=Sing	3	nmod	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	9	punct	_	_
+8	após	após	ADP	_	_	9	mark	_	_
+9	explicar	explicar	VERB	_	VerbForm=Inf	1	advcl	_	_
+10	a	a	ADP	_	_	11	case	_	_
+11	ela	ele	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	9	obl	_	_
+12	os	o	DET	_	Definite=Def|Gender=Masc|Number=Plur|PronType=Art	13	det	_	_
+13	motivos	motivo	NOUN	_	Gender=Masc|Number=Plur	9	obj	_	_
+14	que	que	PRON	_	PronType=Rel	15	nsubj	_	_
+15	fundamentam	fundamentar	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	13	acl:relcl	_	_
+16	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	17	det	_	_
+17	quebra	quebra	NOUN	_	Gender=Fem|Number=Sing	15	obj	_	_
+18-19	do	_	_	_	_	_	_	_	_
+18	de	de	ADP	_	_	20	case	_	_
+19	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	20	det	_	_
+20	sigilo	sigilo	NOUN	_	Gender=Masc|Number=Sing	17	nmod	_	_
+21	profissional	profissional	ADJ	_	Number=Sing	20	amod	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -18180,6 +19680,11 @@
 # sent_id = revalida_2012_q082-s08
 # text = Estrongiloidíase.
 1	Estrongiloidíase	estrongiloidíase	NOUN	_	Gender=Fem|Number=Sing	0	root	_	SpaceAfter=No
+2	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q082-s09
+# text = Esquistossomose.
+1	Esquistossomose	esquistossomose	PROPN	_	_	0	root	_	SpaceAfter=No
 2	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
@@ -18402,6 +19907,11 @@
 # sent_id = revalida_2012_q083-s12
 # text = Preparação.
 1	Preparação	preparação	NOUN	_	Gender=Fem|Number=Sing	0	root	_	SpaceAfter=No
+2	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q083-s13
+# text = Manutenção.
+1	Manutenção	manutenção	NOUN	_	Gender=Fem|Number=Sing	0	root	_	SpaceAfter=No
 2	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
@@ -18615,7 +20125,22 @@
 6	em	em	ADP	_	_	8	case	_	_
 7	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	8	det	_	_
 8	Pronto-Socorro	Pronto-socOrro	PROPN	_	_	4	nmod	_	SpaceAfter=No
-9	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+9	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q084-s09
+# text = Prednisona VO e encaminhamento ao ambulatório de Nefrologia Pediátrica.
+1	Prednisona	prednisonar	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
+2	VO	VO	PROPN	_	Gender=Masc|Number=Sing	1	obj	_	_
+3	e	e	CCONJ	_	_	4	cc	_	_
+4	encaminhamento	encaminhamento	NOUN	_	Gender=Masc|Number=Sing	2	conj	_	_
+5-6	ao	_	_	_	_	_	_	_	_
+5	a	a	ADP	_	_	7	case	_	_
+6	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	7	det	_	_
+7	ambulatório	ambulatório	NOUN	_	Gender=Masc|Number=Sing	1	obl	_	_
+8	de	de	ADP	_	_	9	case	_	_
+9	Nefrologia	Nefrologia	PROPN	_	_	7	nmod	_	_
+10	Pediátrica	Pediátrica	PROPN	_	_	9	flat:name	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -18978,6 +20503,15 @@
 3	de	de	ADP	_	_	4	case	_	_
 4	vias	via	NOUN	_	Gender=Fem|Number=Plur	1	nmod	_	_
 5	biliopancreáticas	biliopancreático	ADJ	_	Gender=Fem|Number=Plur	4	amod	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q085-s13
+# text = Colangiografia endoscópica retrógrada com papilotomia.
+1	Colangiografia	colangiografia	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	endoscópica	endoscópico	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	_
+3	retrógrada	retrógrar	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	1	acl	_	_
+4	com	com	ADP	_	_	5	case	_	_
+5	papilotomia	papilotomia	NOUN	_	Gender=Fem|Number=Sing	3	obl	_	SpaceAfter=No
 6	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
@@ -19126,7 +20660,15 @@
 4	ambiente	ambiente	NOUN	_	Number=Sing	1	nmod	_	_
 5	de	de	ADP	_	_	6	case	_	_
 6	trabalho	trabalho	NOUN	_	Gender=Masc|Number=Sing	4	nmod	_	SpaceAfter=No
-7	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q086-s08
+# text = Mulher em idade fértil.
+1	Mulher	mulher	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	em	em	ADP	_	_	3	case	_	_
+3	idade	idade	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	_
+4	fértil	fértil	ADJ	_	Number=Sing	3	amod	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -19385,6 +20927,11 @@
 # sent_id = revalida_2012_q087-s11
 # text = Indometacina.
 1	Indometacina	indometacino	NOUN	_	Gender=Fem|Number=Sing	0	root	_	SpaceAfter=No
+2	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q087-s12
+# text = Metilprednisona.
+1	Metilprednisona	metilprednisona	NOUN	_	Gender=Fem|Number=Sing	0	root	_	SpaceAfter=No
 2	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
@@ -19631,7 +21178,37 @@
 17	,	,	PUNCT	_	_	19	punct	_	_
 18	sem	sem	ADP	_	_	19	case	_	_
 19	potássio	potássio	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	SpaceAfter=No
-20	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q088-s10
+# text = Insulina de ação prolongada (NPH) e insulina de ação rápida (basal-bolo) e hidratação por via oral com soro glicosado, sem potássio.
+1	Insulina	insulina	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	de	de	ADP	_	_	3	case	_	_
+3	ação	ação	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	_
+4	prolongada	prolongado	ADJ	_	Gender=Fem|Number=Sing|VerbForm=Part	3	amod	_	_
+5	(	(	PUNCT	_	_	6	punct	_	SpaceAfter=No
+6	NPH	NPH	PROPN	_	_	1	appos	_	SpaceAfter=No
+7	)	)	PUNCT	_	_	6	punct	_	_
+8	e	e	CCONJ	_	_	9	cc	_	_
+9	insulina	insulina	NOUN	_	Gender=Fem|Number=Sing	1	conj	_	_
+10	de	de	ADP	_	_	11	case	_	_
+11	ação	ação	NOUN	_	Gender=Fem|Number=Sing	9	nmod	_	_
+12	rápida	rápido	ADJ	_	Gender=Fem|Number=Sing	11	amod	_	_
+13	(	(	PUNCT	_	_	14	punct	_	SpaceAfter=No
+14	basal-bolo	basal-bolo	NOUN	_	Gender=Masc|Number=Sing	9	appos	_	SpaceAfter=No
+15	)	)	PUNCT	_	_	14	punct	_	_
+16	e	e	CCONJ	_	_	17	cc	_	_
+17	hidratação	hidratação	NOUN	_	Gender=Fem|Number=Sing	1	conj	_	_
+18	por	por	ADP	_	_	19	case	_	_
+19	via	via	NOUN	_	Gender=Fem|Number=Sing	17	nmod	_	_
+20	oral	oral	ADJ	_	Number=Sing	19	amod	_	_
+21	com	com	ADP	_	_	22	case	_	_
+22	soro	soro	NOUN	_	Gender=Masc|Number=Sing	17	nmod	_	_
+23	glicosado	glicosado	ADJ	_	Gender=Masc|Number=Sing|VerbForm=Part	22	amod	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	26	punct	_	_
+25	sem	sem	ADP	_	_	26	case	_	_
+26	potássio	potássio	NOUN	_	Gender=Masc|Number=Sing	22	nmod	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -19885,7 +21462,23 @@
 10	unidade	unidade	NOUN	_	Gender=Fem|Number=Sing	6	nmod	_	_
 11	de	de	ADP	_	_	12	case	_	_
 12	atenção	atenção	NOUN	_	Gender=Fem|Number=Sing	10	nmod	_	_
-13	primária	primário	ADJ	_	Gender=Fem|Number=Sing	12	amod	_	SpaceAfter=No
+13	primária.	primária.	ADJ	_	Number=Sing	12	amod	_	_
+
+# sent_id = revalida_2012_q089-s09
+# text = internar o paciente por 48 horas para observação e realização de exames complementares.
+1	internar	internar	VERB	_	VerbForm=Inf	0	root	_	_
+2	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	3	det	_	_
+3	paciente	paciente	NOUN	_	Number=Sing	1	obj	_	_
+4	por	por	ADP	_	_	6	case	_	_
+5	48	48	NUM	_	NumType=Card	6	nummod	_	_
+6	horas	hora	NOUN	_	Gender=Fem|Number=Plur	1	obl	_	_
+7	para	para	ADP	_	_	8	case	_	_
+8	observação	observação	NOUN	_	Gender=Fem|Number=Sing	1	obl	_	_
+9	e	e	CCONJ	_	_	10	cc	_	_
+10	realização	realização	NOUN	_	Gender=Fem|Number=Sing	8	conj	_	_
+11	de	de	ADP	_	_	12	case	_	_
+12	exames	exame	NOUN	_	Gender=Masc|Number=Plur	10	nmod	_	_
+13	complementares	complementar	ADJ	_	Number=Plur	12	amod	_	SpaceAfter=No
 14	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
@@ -20052,7 +21645,23 @@
 11	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	12	det	_	_
 12	ciclo-oxigenase	ciclo-oxigenase	NOUN	_	Gender=Fem|Number=Sing	8	nmod	_	_
 13	2	2	NUM	_	NumType=Card	12	nmod	_	SpaceAfter=No
-14	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q090-s09
+# text = Torção testicular iatrogênica; intervenção cirúrgica de liberação do testículo.
+1	Torção	torção	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	testicular	testicular	ADJ	_	Number=Sing	1	amod	_	_
+3	iatrogênica	iatrogênico	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	SpaceAfter=No
+4	;	;	PUNCT	_	_	5	punct	_	_
+5	intervenção	intervenção	NOUN	_	Gender=Fem|Number=Sing	1	conj	_	_
+6	cirúrgica	cirúrgico	ADJ	_	Gender=Fem|Number=Sing	5	amod	_	_
+7	de	de	ADP	_	_	8	case	_	_
+8	liberação	liberação	NOUN	_	Gender=Fem|Number=Sing	5	nmod	_	_
+9-10	do	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	11	case	_	_
+10	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	11	det	_	_
+11	testículo	testículo	NOUN	_	Gender=Masc|Number=Sing	8	nmod	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -20185,7 +21794,11 @@
 
 # sent_id = revalida_2012_q091-s05
 # text = amlodipina.
-1	amlodipina	amlodipino	ADJ	_	Gender=Fem|Number=Sing	0	root	_	SpaceAfter=No
+1	amlodipina.	amlodipina.	X	_	_	0	root	_	_
+
+# sent_id = revalida_2012_q091-s06
+# text = propranolol.
+1	propranolol	propranolol	NOUN	_	Gender=Masc|Number=Sing	0	root	_	SpaceAfter=No
 2	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
@@ -20272,7 +21885,16 @@
 1	Oximetria	oximetria	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
 2	de	de	ADP	_	_	3	case	_	_
 3	pulso	pulso	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	SpaceAfter=No
-4	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q092-s07
+# text = Teste da hiperoxia.
+1	Teste	teste	NOUN	_	Gender=Masc|Number=Sing	0	root	_	_
+2-3	da	_	_	_	_	_	_	_	_
+2	de	de	ADP	_	_	4	case	_	_
+3	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	4	det	_	_
+4	hiperoxia	hiperoxia	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -20448,7 +22070,22 @@
 7	os	o	DET	_	Definite=Def|Gender=Masc|Number=Plur|PronType=Art	8	det	_	_
 8	membros	membro	NOUN	_	Gender=Masc|Number=Plur	1	nmod	_	_
 9	inferiores	inferior	ADJ	_	Number=Plur	8	amod	_	SpaceAfter=No
-10	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q093-s08
+# text = Flacidez e ausência de reflexos profundos nos membros inferiores.
+1	Flacidez	flacidez	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	e	e	CCONJ	_	_	3	cc	_	_
+3	ausência	ausência	NOUN	_	Gender=Fem|Number=Sing	1	conj	_	_
+4	de	de	ADP	_	_	5	case	_	_
+5	reflexos	reflexo	NOUN	_	Gender=Masc|Number=Plur	3	nmod	_	_
+6	profundos	profundo	ADJ	_	Gender=Masc|Number=Plur	5	amod	_	_
+7-8	nos	_	_	_	_	_	_	_	_
+7	em	em	ADP	_	_	9	case	_	_
+8	os	o	DET	_	Definite=Def|Gender=Masc|Number=Plur|PronType=Art	9	det	_	_
+9	membros	membro	NOUN	_	Gender=Masc|Number=Plur	5	nmod	_	_
+10	inferiores	inferior	ADJ	_	Number=Plur	9	amod	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -20682,7 +22319,15 @@
 3	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	4	det	_	_
 4	tubo	tubo	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	_
 5	neural	neural	ADJ	_	Number=Sing	4	amod	_	SpaceAfter=No
-6	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q094-s12
+# text = Restrição de crescimento intrauterino.
+1	Restrição	restrição	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	de	de	ADP	_	_	3	case	_	_
+3	crescimento	crescimento	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	_
+4	intrauterino	intrauterino	ADJ	_	Gender=Masc|Number=Sing	3	amod	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -20940,13 +22585,19 @@
 3	.	.	PUNCT	_	_	1	punct	_	_
 
 # sent_id = revalida_2012_q095-s12
-# text = pneumonia de base pulmonar D.
+# text = pneumonia de base pulmonar D. deiscência de rafia gástrica com pneumoperitôneo.
 1	pneumonia	pneumonia	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
 2	de	de	ADP	_	_	3	case	_	_
 3	base	base	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	_
 4	pulmonar	pulmonar	ADJ	_	Number=Sing	3	amod	_	_
-5	D	D	PROPN	_	_	1	nmod	_	SpaceAfter=No
-6	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+5	D.	D.	NOUN	_	Abbr=Yes|Gender=Masc|Number=Sing	1	nmod	_	_
+6	deiscência	deiscência	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	_
+7	de	de	ADP	_	_	8	case	_	_
+8	rafia	rafia	NOUN	_	Gender=Fem|Number=Sing	6	nmod	_	_
+9	gástrica	gástrico	ADJ	_	Gender=Fem|Number=Sing	8	amod	_	_
+10	com	com	ADP	_	_	11	case	_	_
+11	pneumoperitôneo	pneumoperitôneo	NOUN	_	Gender=Masc|Number=Sing	6	nmod	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -21161,7 +22812,20 @@
 6	redução	redução	NOUN	_	Gender=Fem|Number=Sing	1	conj	_	_
 7	de	de	ADP	_	_	8	case	_	_
 8	gonadotrofinas	gonadotrofina	NOUN	_	Gender=Fem|Number=Plur	6	nmod	_	SpaceAfter=No
-9	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+9	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q096-s12
+# text = Necrose hipofisária anterior; hipotireoidismo e elevação de gonadotrofinas.
+1	Necrose	necrose	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	hipofisária	hipofisário	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	_
+3	anterior	anterior	ADJ	_	Number=Sing	1	amod	_	SpaceAfter=No
+4	;	;	PUNCT	_	_	5	punct	_	_
+5	hipotireoidismo	hipotireoidismo	NOUN	_	Gender=Masc|Number=Sing	1	conj	_	_
+6	e	e	CCONJ	_	_	7	cc	_	_
+7	elevação	elevação	NOUN	_	Gender=Fem|Number=Sing	1	conj	_	_
+8	de	de	ADP	_	_	9	case	_	_
+9	gonadotrofinas	gonadotrofina	NOUN	_	Gender=Fem|Number=Plur	7	nmod	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -21460,7 +23124,55 @@
 32	ou	ou	CCONJ	_	_	34	cc	_	SpaceAfter=No
 33	)	)	PUNCT	_	_	32	punct	_	_
 34	atrasos	atraso	NOUN	_	Gender=Masc|Number=Plur	29	conj	_	SpaceAfter=No
-35	.	.	PUNCT	_	_	8	punct	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	8	punct	_	_
+
+# sent_id = revalida_2012_q097-s09
+# text = o princípio da boa-fé dispensa a previsão de meios de verificação para checagem do cumprimento ou não de ações e atividades, pois parte-se de presunção de que toda a equipe está genuinamente comprometida com as ações programadas.
+1	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	2	det	_	_
+2	princípio	princípio	NOUN	_	Gender=Masc|Number=Sing	6	nsubj	_	_
+3-4	da	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	5	case	_	_
+4	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	5	det	_	_
+5	boa-fé	boa-fé	NOUN	_	Gender=Fem|Number=Sing	2	nmod	_	_
+6	dispensa	dispensar	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
+7	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	8	det	_	_
+8	previsão	previsão	NOUN	_	Gender=Fem|Number=Sing	6	obj	_	_
+9	de	de	ADP	_	_	10	case	_	_
+10	meios	meio	NOUN	_	Gender=Masc|Number=Plur	8	nmod	_	_
+11	de	de	ADP	_	_	12	case	_	_
+12	verificação	verificação	NOUN	_	Gender=Fem|Number=Sing	10	nmod	_	_
+13	para	para	ADP	_	_	14	case	_	_
+14	checagem	checagem	NOUN	_	Gender=Fem|Number=Sing	10	nmod	_	_
+15-16	do	_	_	_	_	_	_	_	_
+15	de	de	ADP	_	_	17	case	_	_
+16	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	17	det	_	_
+17	cumprimento	cumprimento	NOUN	_	Gender=Masc|Number=Sing	14	nmod	_	_
+18	ou	ou	CCONJ	_	_	19	cc	_	_
+19	não	não	ADV	_	_	17	conj	_	_
+20	de	de	ADP	_	_	21	case	_	_
+21	ações	ação	NOUN	_	Gender=Fem|Number=Plur	17	nmod	_	_
+22	e	e	CCONJ	_	_	23	cc	_	_
+23	atividades	atividade	NOUN	_	Gender=Fem|Number=Plur	21	conj	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	26	punct	_	_
+25	pois	pois	SCONJ	_	_	26	mark	_	_
+26-27	parte-se	_	_	_	_	_	_	_	_
+26	parte	partir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	6	advcl	_	_
+27	se	se	PRON	_	Case=Nom|Person=3|PronType=Prs	26	expl:impers	_	_
+28	de	de	ADP	_	_	29	case	_	_
+29	presunção	presunção	NOUN	_	Gender=Fem|Number=Sing	26	obl	_	_
+30	de	de	ADP	_	ExtPos=SCONJ	37	mark	_	_
+31	que	que	SCONJ	_	_	30	fixed	_	_
+32	toda	todo	DET	_	Gender=Fem|Number=Sing|PronType=Ind	34	det	_	_
+33	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	34	det	_	_
+34	equipe	equipe	NOUN	_	Gender=Fem|Number=Sing	37	nsubj	_	_
+35	está	estar	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	37	cop	_	_
+36	genuinamente	genuinamente	ADV	_	_	37	advmod	_	_
+37	comprometida	comprometido	ADJ	_	Gender=Fem|Number=Sing|VerbForm=Part	29	acl	_	_
+38	com	com	ADP	_	_	40	case	_	_
+39	as	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	40	det	_	_
+40	ações	ação	NOUN	_	Gender=Fem|Number=Plur	37	obl	_	_
+41	programadas	programar	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	40	acl	_	SpaceAfter=No
+42	.	.	PUNCT	_	_	6	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -21655,8 +23367,35 @@
 15	ocorrido	ocorrer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part	1	advcl	_	_
 16	sua	seu	DET	_	Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	17	det	_	_
 17	descida	descida	NOUN	_	Gender=Fem|Number=Sing	15	obj	_	_
-18	espontânea	espontâneo	ADJ	_	Gender=Fem|Number=Sing	17	amod	_	SpaceAfter=No
-19	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+18	espontânea.	espontânea.	ADJ	_	Number=Sing	17	amod	_	_
+
+# sent_id = revalida_2012_q098-s10
+# text = aguardar até a puberdade, quando ocorrerá sua descida espontânea para a bolsa escrotal, pela ação dos hormônios masculinos.
+1	aguardar	aguardar	VERB	_	VerbForm=Inf	0	root	_	_
+2	até	até	ADP	_	_	4	case	_	_
+3	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	4	det	_	_
+4	puberdade	puberdade	NOUN	_	Gender=Fem|Number=Sing	1	obl	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	7	punct	_	_
+6	quando	quando	ADV	_	_	7	advmod	_	_
+7	ocorrerá	ocorrer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin	4	acl:relcl	_	_
+8	sua	seu	DET	_	Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	9	det	_	_
+9	descida	descida	NOUN	_	Gender=Fem|Number=Sing	7	nsubj	_	_
+10	espontânea	espontâneo	ADJ	_	Gender=Fem|Number=Sing	9	amod	_	_
+11	para	para	ADP	_	_	13	case	_	_
+12	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	13	det	_	_
+13	bolsa	bolsa	NOUN	_	Gender=Fem|Number=Sing	9	nmod	_	_
+14	escrotal	escrotal	ADJ	_	Number=Sing	13	amod	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	18	punct	_	_
+16-17	pela	_	_	_	_	_	_	_	_
+16	por	por	ADP	_	_	18	case	_	_
+17	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	18	det	_	_
+18	ação	ação	NOUN	_	Gender=Fem|Number=Sing	7	obl	_	_
+19-20	dos	_	_	_	_	_	_	_	_
+19	de	de	ADP	_	_	21	case	_	_
+20	os	o	DET	_	Definite=Def|Gender=Masc|Number=Plur|PronType=Art	21	det	_	_
+21	hormônios	hormônio	NOUN	_	Gender=Masc|Number=Plur	18	nmod	_	_
+22	masculinos	masculino	ADJ	_	Gender=Masc|Number=Plur	21	amod	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -21896,7 +23635,34 @@
 13	semana	semana	NOUN	_	Gender=Fem|Number=Sing	9	nmod	_	_
 14	de	de	ADP	_	_	15	case	_	_
 15	gestação	gestação	NOUN	_	Gender=Fem|Number=Sing	13	nmod	_	SpaceAfter=No
-16	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q099-s10
+# text = Rastreio para estreptococo beta-hemolítica, feito no momento da internação e repetido na 34.ª semana de gestação.
+1	Rastreio	rastreio	NOUN	_	Gender=Masc|Number=Sing	0	root	_	_
+2	para	para	ADP	_	_	3	case	_	_
+3	estreptococo	estreptococo	NOUN	_	Gender=Masc|Number=Sing	1	nmod	_	_
+4	beta-hemolítica	beta-hemolítico	ADJ	_	Gender=Fem|Number=Sing	3	amod	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	6	punct	_	_
+6	feito	fazer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	1	acl	_	_
+7-8	no	_	_	_	_	_	_	_	_
+7	em	em	ADP	_	_	9	case	_	_
+8	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	9	det	_	_
+9	momento	momento	NOUN	_	Gender=Masc|Number=Sing	6	obl	_	_
+10-11	da	_	_	_	_	_	_	_	_
+10	de	de	ADP	_	_	12	case	_	_
+11	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	12	det	_	_
+12	internação	internação	NOUN	_	Gender=Fem|Number=Sing	9	nmod	_	_
+13	e	e	CCONJ	_	_	14	cc	_	_
+14	repetido	repetir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	6	conj	_	_
+15-16	na	_	_	_	_	_	_	_	_
+15	em	em	ADP	_	_	18	case	_	_
+16	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	18	det	_	_
+17	34.ª	34.ª	ADJ	_	Gender=Fem|Number=Sing|NumType=Ord	18	amod	_	_
+18	semana	semana	NOUN	_	Gender=Fem|Number=Sing	14	obl	_	_
+19	de	de	ADP	_	_	20	case	_	_
+20	gestação	gestação	NOUN	_	Gender=Fem|Number=Sing	18	nmod	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 
 # newdoc
 # newpar
@@ -22036,5 +23802,13 @@
 1	Bronquiectasia	bronquiectasia	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
 2	com	com	ADP	_	_	3	case	_	_
 3	infecção	infecção	NOUN	_	Gender=Fem|Number=Sing	1	nmod	_	SpaceAfter=No
-4	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = revalida_2012_q100-s09
+# text = Doença pulmonar obstrutiva crônica.
+1	Doença	doença	NOUN	_	Gender=Fem|Number=Sing	0	root	_	_
+2	pulmonar	pulmonar	ADJ	_	Number=Sing	1	amod	_	_
+3	obstrutiva	obstrutivo	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	_
+4	crônica	crônico	ADJ	_	Gender=Fem|Number=Sing	1	amod	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	1	punct	_	SpaceAfter=No
 

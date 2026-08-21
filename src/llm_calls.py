@@ -94,8 +94,32 @@ class Open_ia_llm(LLM):
         max_tokens: int = 4096,
         include_logprobs: bool = True,
         top_logprobs: int | None = 15,
+        custom_ids: list[str] | None = None,
+        response_format: dict[str, Any] | None = None,
+        reasoning_effort: str | None = None,
+        max_completion_tokens: int | None = None,
     ) -> Path:
+        """Cria entrada Batch para Chat Completions.
+
+        ``reasoning_effort`` é emitido como o parâmetro homônimo da API de
+        Chat Completions. Em níveis acima de ``none``, a API não aceita os
+        controles de amostragem ``temperature`` e ``logprobs``; portanto eles
+        são omitidos automaticamente. ``max_completion_tokens`` deve ser usado
+        para modelos de reasoning, pois contabiliza tokens visíveis e de
+        reasoning. A ausência dos dois parâmetros novos preserva o contrato
+        anterior com ``max_tokens``.
+        """
         self._validate_prompts(prompts)
+        if custom_ids is not None and (len(custom_ids) != len(prompts) or len(set(custom_ids)) != len(custom_ids) or any(not item for item in custom_ids)):
+            raise ValueError("custom_ids deve conter um ID único e não vazio por prompt.")
+        if reasoning_effort is not None and reasoning_effort not in {
+            "none", "minimal", "low", "medium", "high", "xhigh", "max",
+        }:
+            raise ValueError("reasoning_effort inválido para Chat Completions.")
+        if max_tokens <= 0:
+            raise ValueError("max_tokens deve ser positivo.")
+        if max_completion_tokens is not None and max_completion_tokens <= 0:
+            raise ValueError("max_completion_tokens deve ser positivo.")
 
         model_name = self._normalize_model_identifier(model_identifier)
         file_path = Path(file_path)
@@ -105,24 +129,34 @@ class Open_ia_llm(LLM):
             for index, prompt in enumerate(prompts):
                 body: dict[str, Any] = {
                     "model": model_name,
-                    "temperature": temperature,
                     "messages": [
                         {
                             "role": "user",
                             "content": prompt,
                         }
                     ],
-                    "max_tokens": max_tokens,
                 }
 
-                if include_logprobs:
+                if reasoning_effort is None or reasoning_effort == "none":
+                    body["temperature"] = temperature
+                else:
+                    body["reasoning_effort"] = reasoning_effort
+
+                if max_completion_tokens is not None:
+                    body["max_completion_tokens"] = max_completion_tokens
+                else:
+                    body["max_tokens"] = max_tokens
+
+                if include_logprobs and (reasoning_effort is None or reasoning_effort == "none"):
                     body["logprobs"] = True
 
                     if top_logprobs is not None:
                         body["top_logprobs"] = top_logprobs
+                if response_format is not None:
+                    body["response_format"] = response_format
 
                 request = {
-                    "custom_id": f"request-{index}",
+                    "custom_id": custom_ids[index] if custom_ids is not None else f"request-{index}",
                     "method": "POST",
                     "url": self.BATCH_ENDPOINT,
                     "body": body,
@@ -148,7 +182,7 @@ class Open_ia_llm(LLM):
         self,
         batch_input_file: Any,
         batch_name: str = "ic-llm",
-        batch_info_path: str | Path = BATCH_INFO_PATH,
+        batch_info_path: str | Path | None = BATCH_INFO_PATH,
     ) -> Any:
         if not getattr(batch_input_file, "id", None):
             raise ValueError("batch_input_file precisa ter um atributo 'id' válido.")
@@ -162,30 +196,36 @@ class Open_ia_llm(LLM):
             },
         )
 
-        self._save_json(batch_info_path, batch.model_dump())
+        if batch_info_path is not None:
+            self._save_json(batch_info_path, batch.model_dump())
         return batch
 
     def check_batch_status(
         self,
         batch_id: str | None = None,
-        batch_info_path: str | Path = BATCH_INFO_PATH,
+        batch_info_path: str | Path | None = BATCH_INFO_PATH,
     ) -> Any:
         if batch_id is None:
+            if batch_info_path is None:
+                raise ValueError("batch_id é obrigatório sem batch_info_path.")
             batch_info = self._read_json(batch_info_path)
             batch_id = batch_info["id"]
 
         batch_status = self.client.batches.retrieve(batch_id)
-        self._save_json(batch_info_path, batch_status.model_dump())
+        if batch_info_path is not None:
+            self._save_json(batch_info_path, batch_status.model_dump())
 
         return batch_status
 
     def download_batch_output(
         self,
         batch_id: str | None = None,
-        output_path: str | Path = BATCH_OUTPUT_PATH,
-        batch_info_path: str | Path = BATCH_INFO_PATH,
+        output_path: str | Path | None = BATCH_OUTPUT_PATH,
+        batch_info_path: str | Path | None = BATCH_INFO_PATH,
     ) -> list[dict[str, Any]]:
         if batch_id is None:
+            if batch_info_path is None:
+                raise ValueError("batch_id é obrigatório sem batch_info_path.")
             batch_info = self._read_json(batch_info_path)
             batch_id = batch_info["id"]
 
@@ -203,9 +243,10 @@ class Open_ia_llm(LLM):
         file_response = self.client.files.content(batch.output_file_id)
         output_text = file_response.text
 
-        output_path = Path(output_path)
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        output_path.write_text(output_text, encoding="utf-8")
+        if output_path is not None:
+            output_path = Path(output_path)
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+            output_path.write_text(output_text, encoding="utf-8")
 
         return [
             json.loads(line)
