@@ -32,7 +32,7 @@ DEFAULT_REQUEST_RETRIES = 4 # Quantidades de retentativas
 WRITE_CONLLU =True
 DEFAULT_REQUEST_WORKERS = 4 # Quantidade de workers para requisições simultaneas
 SKIP_UDPIPE = False # Flag para pular a execução do UDPipe
-
+DEFAULT_UDPIPE_SEGMENT_DELAY = 0.5 #pausa entre segmentos
 def get_test_years(path: str | Path) -> list[int]:
     csv_questions_path = Path(path)
     years = pd.read_csv(
@@ -51,7 +51,7 @@ class QuestionRecord:
     question_number: int
     question_id: str
     statement_raw: str
-    statement_normalized: str
+    segments: list[tuple[str,str]] #lista de (rotulo, texto norm) na ordem: enun, A,B,C,D,E
 
 # #conteiner que guarda info de cada frase individual extraida das questões
 @dataclass(frozen=True)
@@ -67,6 +67,22 @@ class SentenceRecord:
 
 #retorna texto normalizado(limpo)
 def normalize_statement(text: str) -> str:
+    #removendo amrcadores de lista markdown, apos quebra de linha(queremos manter os travessões que indicam fala ou semantica)
+    text = re.sub(r"(?m)^[\t]*-[ \t]+", "", text)
+    #removendo sequencias de quatro ou mais pontos seguidos(preserva reticencias)
+    text = re.sub(r"\.{4,}", " ", text)
+    #padronizando aspas( '' vira ")
+    text = text.translate(str.maketrans({
+        "\u201c": '"', "\u201d": '"',
+        "\u2018": "'", "\u2019": "'",
+    }))
+    #remove combinação de negrito com italico **__**
+    text =re.sub(r"\*\*_(.+?)_\*\*", r"\1", text, flags=re.DOTALL)
+
+
+
+
+
     text = re.sub(r"\[image_box\]|image_box", " ", text, flags=re.IGNORECASE)
     text = text.replace("\n", " ")
     return re.sub(r"\s+", " ", text).strip()
@@ -105,6 +121,15 @@ def load_questions(csv_path: Path) -> pd.DataFrame:
 
     return questions
 
+    #mudanca aqui: antes, concatenavamos todas as alternativas, o que as juntava em uma única árvore sintática.
+    #Agora, vamos manter o sent_id global, porem vamos separar cada alternativa em uma arvore sintática
+    #Mudanças:
+    #    - o enunciado e alternativas chegam como textos independentes na call_udpipe_online
+    #    - precisamos segmentar o processo e entao iterar sobre segmentos chamando call_udpipe_online
+        
+    #Importante: Atualmente, chamamos UDPIPE 100 vezes, uma vez por questão. POrem, com a mundaça, teremos 6 segmentos (enun + A+B+C+D+E), ou seja, chamaremos 600 vezes.
+    #Para previnir sobrecarga, vamos adicionar uma espera entre chamadas para amenizar o risco
+   
 def load_question_records(csv_path: Path, years: Iterable[int]) -> dict[int, list[QuestionRecord]]:
     requested_years = list(dict.fromkeys(years))
     questions = load_questions(csv_path)
@@ -122,32 +147,35 @@ def load_question_records(csv_path: Path, years: Iterable[int]) -> dict[int, lis
         question_number = int(row.question_number)
         statement = row.enunciado.strip()
 
-        alternatives = [
-            getattr(row, option).strip()
+        #montando lista de segmentos brutos
+        raw_segments=[("enunciado", statement)]+[
+            (option, getattr(row, option).strip())
             for option in ["A", "B", "C", "D", "E"]
         ]
-        full_text = f"{statement}\n" + "\n".join(
-            alternative for alternative in alternatives if alternative
-        )
-
-        if not full_text.strip():
+        if not any(text for _, text in raw_segments):
             raise PipelineError(
-                f"{year} questão {question_number} está vazia."
+                f"{year} questao {question_number} está vazia"
             )
 
-        normalized = normalize_statement(full_text)
-        if not normalized:
-            raise PipelineError(
-                f"{year} questão {question_number} está vazia após normalização."
-            )
+        #normalizando cada segmento individialmente
+        segments =[
+            (label, normalize_statement(text))
+            for label, text in raw_segments
+            if text
+        ]
+        segments =[(label, text) for label, text in segments if text]
 
+        if not segments:
+            raise PipelineError(
+                f"{year} questao{question_number} está vazia apos normalização"
+            )
         questions_by_year[year].append(
             QuestionRecord(
                 year=year,
-                question_number=question_number,
-                question_id=row.question_id,
+                question_number = question_number,
+                question_id = row.question_id,
                 statement_raw=statement,
-                statement_normalized=normalized,
+                segments=segments,
             )
         )
 
@@ -261,44 +289,44 @@ def process_question_with_udpipe(
     udpipe_server: str,
     request_retries: int,
     write_conllu: bool,
+    segment_delay:float,
 ) -> list[tuple[str, SentenceRecord]]:
-    
-    parsed_conllu = call_udpipe_online(
-        text=question.statement_normalized,
-        model=udpipe_model,
-        server=udpipe_server,
-        parse=write_conllu,
-        retries=request_retries,
-    )
-    
 
-    records: list[tuple[str, SentenceRecord]] = [] # estrutura para armazenar os registros de sentenças processadas
-    for block in conllu_blocks(parsed_conllu): # itera sobre os blocos CoNLL-U retornados pelo UDPipe
-        sentence_index = len(records) + 1 # define o índice da sentença atual com base no número de registros já processados
-        sent_id = f"{question.question_id}-s{sentence_index:02d}" # cria um identificador único para a sentença atual, combinando o ID da questão e o índice da sentença
-        print(block)
-   
-        rewritten_block, text = rewrite_conllu_block(block, sent_id) # reescreve o bloco CoNLL-U para incluir o sent_id e extrai o texto da sentença
+    records: list[tuple[str,SentenceRecord]] = [] #estrutura que armazenara os registros de cada sentença processada
+    for segment_index, (label, segment_text) in enumerate(question.segments):
+        if segment_index >0:
+            time.sleep(segment_delay)
 
-        records.append(
-            (
-                rewritten_block,
-                SentenceRecord(
-                    year=question.year,
+        parsed_conllu = call_udpipe_online(
+            text = segment_text,
+            model = udpipe_model,
+            server=udpipe_server,
+            parse=write_conllu,
+            retries=request_retries,
+        )
+        for block in conllu_blocks(parsed_conllu): #iterando sobre os blocos conllu gerados no parsing desse segmento
+            sentence_index = len(records) + 1
+            sent_id = f"{question.question_id}-s{sentence_index:02d}" #identificador chave da sentenca: tem id da questao e a sentenca
+
+            rewritten_block, text = rewrite_conllu_block(block,sent_id) #reescreve bloco na conllu,extraindo o text e adicionado sent_id
+            records.append(
+                (
+                    rewritten_block,
+                    SentenceRecord(
+                    year = question.year,
                     question_number=question.question_number,
                     question_id=question.question_id,
-                    sentence_index=sentence_index,
+                    sentence_index = sentence_index,
                     sent_id=sent_id,
                     text_raw=text,
                     text_clean=text,
-                ),
+                    ),
+                )
             )
-        )
-
     if not records:
-        raise PipelineError(f"{question.question_id} produced no sentences.")
-
+         raise PipelineError(f"{question.question_id} produced no sentences.") #caso alguma questão lance o pipelineerrror, propagamos para fora da questão e a questão toda é abortada
     return records
+
 
 
 def run_udpipe_pipeline(
@@ -311,6 +339,7 @@ def run_udpipe_pipeline(
     request_workers: int,
     request_retries: int,
     write_conllu: bool,
+    segment_delay:float,
 ) -> dict[int, list[SentenceRecord]]:
     """Segment, tokenize, tag, and parse with the selected UDPipe REST model."""
     records_by_year: dict[int, list[SentenceRecord]] = {} # estrutura para armazenar os registros de sentenças por ano
@@ -335,6 +364,7 @@ def run_udpipe_pipeline(
                     udpipe_server,
                     request_retries,
                     write_conllu,
+                    segment_delay,
                 ): index
                 for index, question in enumerate(questions)
             }
@@ -494,6 +524,7 @@ def main() -> int:
         request_workers=DEFAULT_REQUEST_WORKERS,
         request_retries=DEFAULT_REQUEST_RETRIES,
         write_conllu=WRITE_CONLLU,
+        segment_delay=DEFAULT_UDPIPE_SEGMENT_DELAY,
     )
 
     warnings = validate_outputs(
