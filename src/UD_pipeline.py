@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import os
 import pandas as pd
 import ssl
 import argparse
@@ -31,7 +30,6 @@ DEFAULT_UDPIPE_SERVER = "https://lindat.mff.cuni.cz/services/udpipe/api" # Servi
 DEFAULT_REQUEST_RETRIES = 4 # Quantidades de retentativas
 WRITE_CONLLU =True
 DEFAULT_REQUEST_WORKERS = 4 # Quantidade de workers para requisições simultaneas
-SKIP_UDPIPE = False # Flag para pular a execução do UDPipe
 DEFAULT_UDPIPE_SEGMENT_DELAY = 0.5 #pausa entre segmentos
 def get_test_years(path: str | Path) -> list[int]:
     csv_questions_path = Path(path)
@@ -51,8 +49,7 @@ class QuestionRecord:
     question_number: int
     question_id: str
     statement_raw: str
-    segments: list[tuple[str,str]] #lista de (rotulo, texto norm) na ordem: enun, A,B,C,D,E
-
+    segments: list[tuple[str, str, str]] #rotulo, texto brto, texto normal
 # #conteiner que guarda info de cada frase individual extraida das questões
 @dataclass(frozen=True)
 class SentenceRecord:
@@ -61,14 +58,21 @@ class SentenceRecord:
     question_id: str
     sentence_index: int
     sent_id: str
+    segmen: str
     text_raw: str
     text_clean: str
 
+_BOLD_ITALIC_RE = re.compile(r"(?<![\w*])\*\*_(?!\s)((?:(?!\n\s*\n)[\s\S])+?)(?<!\s)_\*\*(?![\w*])")
+_BOLD_RE = re.compile(r"(?<![\w*])\*\*(?!\s)((?:(?!\n\s*\n)[\s\S])+?)(?<!\s)\*\*(?![\w*])")
+_ITALIC_STAR_RE = re.compile(r"(?<![\w*])\*(?!\s)((?:(?!\n\s*\n)[^*])+?)(?<!\s)\*(?![\w*])")
+_ITALIC_UNDERSCORE_RE = re.compile(r"(?<![\w_])_(?!\s)((?:(?!\n\s*\n)[^_])+?)(?<!\s)_(?![\w_])")
+#lacuna para preencher: duas ou mais sublinhas seguidas
+_LACUNA_RE = re.compile(r"_{2,}")
 
 #retorna texto normalizado(limpo)
 def normalize_statement(text: str) -> str:
     #removendo amrcadores de lista markdown, apos quebra de linha(queremos manter os travessões que indicam fala ou semantica)
-    text = re.sub(r"(?m)^[\t]*-[ \t]+", "", text)
+    text = re.sub(r"(?m)^[ \t]*-[ \t]+", "", text)
     #removendo sequencias de quatro ou mais pontos seguidos(preserva reticencias)
     text = re.sub(r"\.{4,}", " ", text)
     #padronizando aspas( '' vira ")
@@ -76,17 +80,88 @@ def normalize_statement(text: str) -> str:
         "\u201c": '"', "\u201d": '"',
         "\u2018": "'", "\u2019": "'",
     }))
+    #remove lacunas ANTES do italico com _, para que "______" nao seja lido como formatacao
+    text = _LACUNA_RE.sub(" ", text)
     #remove combinação de negrito com italico **__**
-    text =re.sub(r"\*\*_(.+?)_\*\*", r"\1", text, flags=re.DOTALL)
+    text = _BOLD_ITALIC_RE.sub(r"\1", text)
+    #removendo negrito, manter texto
+    text = _BOLD_RE.sub(r"\1", text)
+    #remove italico _, mantendo texto
+    text = _ITALIC_UNDERSCORE_RE.sub(r"\1", text)
+    #remove italico *
+    text = _ITALIC_STAR_RE.sub(r"\1", text)
 
-
-
-
-
+    #mantem limpeza antiga
     text = re.sub(r"\[image_box\]|image_box", " ", text, flags=re.IGNORECASE)
     text = text.replace("\n", " ")
     return re.sub(r"\s+", " ", text).strip()
 
+
+#Regra para decidir se a alternativa A completa o enunciado.
+#Verbos de comando e inicios interrogativos que indicam ordem/pergunta.
+#So sao consultados quando o enunciado termina em ":". Listas editaveis.
+COMMAND_VERBS = (
+    "assinale", "marque", "indique", "responda", "escolha", "identifique",
+    "aponte", "selecione", "cite", "informe", "determine", "defina",
+)
+INTERROGATIVE_STARTS = (
+    "qual", "quais", "quanto", "quantos", "quantas",
+    "como", "quando", "onde", "por que", "o que",
+)
+_ELLIPSIS_END_RE = re.compile(r"(\.\.\.|\u2026)$")
+#fechamentos que podem vir depois da pontuacao final: aspas, parenteses, colchetes
+_TRAILING_CLOSERS = "\"')]}"
+#referencia entre parenteses no fim, ex.: "Qual a conduta? (adaptado)"
+_TRAILING_PAREN_RE = re.compile(r"\s*\([^()]*\)$")
+
+
+def _strip_trailing_closers(text: str) -> str:
+    """Remove aspas/parenteses de fechamento e referencias finais entre parenteses,
+    para que a pontuacao final real do enunciado fique exposta."""
+    text = text.rstrip()
+    while True:
+        without_paren = _TRAILING_PAREN_RE.sub("", text)
+        #so descarta o parentese final se, sem ele, sobra uma pontuacao final
+        if without_paren != text and without_paren.rstrip(_TRAILING_CLOSERS).endswith(("?", ".", "!", ":", "\u2026")):
+            text = without_paren.rstrip()
+            continue
+        stripped = text.rstrip(_TRAILING_CLOSERS).rstrip()
+        if stripped == text:
+            return text
+        text = stripped
+
+
+def _last_sentence(text: str) -> str:
+    parts = re.split(r"(?<=[.?!])\s+", text)
+    return parts[-1] if parts else text
+
+
+def _is_command(sentence: str) -> bool:
+    lower = sentence.lower()
+    if any(re.search(rf"\b{verb}\b", lower) for verb in COMMAND_VERBS):
+        return True
+    return lower.startswith(INTERROGATIVE_STARTS)
+
+
+#retorna True quando o enunciado pede para completar a frase
+def enunciado_pede_completar(enunciado_normalizado: str) -> bool:
+    text = _strip_trailing_closers(enunciado_normalizado)
+    if _ELLIPSIS_END_RE.search(text):
+        return True  #reticencias no fim = completar
+    if text.endswith(("?", ".", "!")):
+        return False
+    if text.endswith(":"):
+        #dois-pontos: ordem/pergunta se a ultima frase tiver verbo de comando
+        #ou comecar com palavra interrogativa; caso contrario, completar
+        return not _is_command(_last_sentence(text))
+    return True
+
+#monta o texto enunciado+A, tirando reticencias ou dois-pontos do fim do enunciado
+def concatenar_enunciado_com_a(enunciado: str, alternativa_a: str) -> str:
+    base = _ELLIPSIS_END_RE.sub("", enunciado.rstrip()).rstrip()
+    base = re.sub(r":$", "", base).rstrip()
+    return f"{base} {alternativa_a}"
+ 
 def load_questions(csv_path: Path) -> pd.DataFrame:
     """Lê as colunas necessárias do CSV consolidado de questões."""
     if not csv_path.exists():
@@ -157,18 +232,30 @@ def load_question_records(csv_path: Path, years: Iterable[int]) -> dict[int, lis
                 f"{year} questao {question_number} está vazia"
             )
 
-        #normalizando cada segmento individialmente
-        segments =[
-            (label, normalize_statement(text))
+                #normalizando cada segmento individialmente: (rotulo, bruto, normalizado)
+        segments = [
+            (label, text, normalize_statement(text))
             for label, text in raw_segments
             if text
         ]
-        segments =[(label, text) for label, text in segments if text]
+        segments = [(label, raw, clean) for label, raw, clean in segments if clean]
 
         if not segments:
             raise PipelineError(
                 f"{year} questao{question_number} está vazia apos normalização"
             )
+        #enunciado que pede completar a frase: junta com a alternativa A; B..E ficam soltas.
+        #enunciado que e ordem/pergunta completa: todas as alternativas ficam soltas.
+        if (
+            len(segments) >= 2
+            and segments[0][0] == "enunciado"
+            and segments[1][0] == "A"
+            and enunciado_pede_completar(segments[0][2])
+        ):
+            merged_raw = f"{segments[0][1]} {segments[1][1]}"
+            merged_clean = concatenar_enunciado_com_a(segments[0][2], segments[1][2])
+            segments = [("enunciado+A", merged_raw, merged_clean)] + segments[2:]
+
         questions_by_year[year].append(
             QuestionRecord(
                 year=year,
@@ -190,6 +277,7 @@ def write_metadata(records_by_year: dict[int, list[SentenceRecord]], metadata_di
         "question_id",
         "sentence_index",
         "sent_id",
+        "segment",
         "text_raw",
         "text_clean",
     )
@@ -202,11 +290,20 @@ def write_metadata(records_by_year: dict[int, list[SentenceRecord]], metadata_di
                 writer.writerow({field: getattr(record, field) for field in fieldnames})
 
 
+
+def _ssl_context() -> ssl.SSLContext:
+    """Contexto SSL com verificacao de certificado ligada.
+    Usa o pacote certifi, se estiver instalado (resolve o erro
+    CERTIFICATE_VERIFY_FAILED comum no macOS/ambientes sem certificados do sistema)."""
+    try:
+        import certifi
+    except ImportError:
+        return ssl.create_default_context()
+    return ssl.create_default_context(cafile=certifi.where())
+
+
 def call_udpipe_online(text: str, model: str, server: str, parse: bool, retries: int) -> str:
-    
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
+    ctx = _ssl_context()
 
     params = {
         "model": model,
@@ -257,7 +354,7 @@ def conllu_blocks(conllu_text: str) -> list[str]:
     return [block for block in conllu_text.split("\n\n") if block.strip()]
 
 
-def rewrite_conllu_block(block: str, sent_id: str) -> tuple[str, str]:
+def rewrite_conllu_block(block: str, sent_id: str, segment: str) -> tuple[str, str]:
     lines: list[str] = []
     text = ""
     has_sent_id = False
@@ -269,6 +366,7 @@ def rewrite_conllu_block(block: str, sent_id: str) -> tuple[str, str]:
             continue
         if line.startswith("# sent_id ="):
             lines.append(f"# sent_id = {sent_id}")
+            lines.append(f"# segment = {segment}")
             has_sent_id = True
             continue
         if line.startswith("# text ="):
@@ -276,7 +374,7 @@ def rewrite_conllu_block(block: str, sent_id: str) -> tuple[str, str]:
         lines.append(line)
 
     if not has_sent_id:
-        lines.insert(0, f"# sent_id = {sent_id}")
+        lines[0:0] = [f"# sent_id = {sent_id}", f"# segment = {segment}"]
     if not text:
         raise PipelineError(f"UDPipe returned a sentence block without '# text' for {sent_id}.")
 
@@ -293,7 +391,7 @@ def process_question_with_udpipe(
 ) -> list[tuple[str, SentenceRecord]]:
 
     records: list[tuple[str,SentenceRecord]] = [] #estrutura que armazenara os registros de cada sentença processada
-    for segment_index, (label, segment_text) in enumerate(question.segments):
+    for segment_index, (label, segment_raw, segment_text) in enumerate(question.segments):
         if segment_index >0:
             time.sleep(segment_delay)
 
@@ -308,7 +406,7 @@ def process_question_with_udpipe(
             sentence_index = len(records) + 1
             sent_id = f"{question.question_id}-s{sentence_index:02d}" #identificador chave da sentenca: tem id da questao e a sentenca
 
-            rewritten_block, text = rewrite_conllu_block(block,sent_id) #reescreve bloco na conllu,extraindo o text e adicionado sent_id
+            rewritten_block, text = rewrite_conllu_block(block, sent_id, label) #reescreve bloco na conllu,extraindo o text e adicionado sent_id e segment
             records.append(
                 (
                     rewritten_block,
@@ -318,7 +416,8 @@ def process_question_with_udpipe(
                     question_id=question.question_id,
                     sentence_index = sentence_index,
                     sent_id=sent_id,
-                    text_raw=text,
+                    segment=label,
+                    text_raw=segment_raw,
                     text_clean=text,
                     ),
                 )
@@ -462,6 +561,7 @@ def validate_outputs(
     years: tuple[int, ...],
     validate_conllu: bool,
 ) -> list[str]:
+    warnings: list[str] = []
     txt_dir = output_dir / "frases_txt"
     conllu_dir = output_dir / "conllu"
 
@@ -502,12 +602,33 @@ def validate_outputs(
             missing = sorted(all_sent_ids - conllu_sent_ids)[:5]
             extra = sorted(conllu_sent_ids - all_sent_ids)[:5]
             raise PipelineError(f"CoNLL-U sent_id mismatch. Missing={missing}; extra={extra}")
+    return warnings
 
 
-def main() -> int:
-    years = get_test_years(ALL_QUESTIONS_CSV_DIR)
-    
-    output_dir = DEFAULT_OUTPUT_DIR
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--years", type=int, nargs="+",
+        help="Anos a processar (ex.: --years 2012 2013). Padrao: todos os anos do CSV.",
+    )
+    parser.add_argument(
+        "--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR,
+        help=f"Pasta de saida. Padrao: {DEFAULT_OUTPUT_DIR}",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    available_years = get_test_years(ALL_QUESTIONS_CSV_DIR)
+    if args.years:
+        missing = sorted(set(args.years) - set(available_years))
+        if missing:
+            raise PipelineError(f"Anos nao encontrados no CSV: {missing}")
+        years = sorted(set(args.years))
+    else:
+        years = available_years
+    output_dir = args.output_dir
     txt_dir = output_dir / "frases_txt"
     conllu_dir = output_dir / "conllu"
     metadata_dir = output_dir / "metadata"
@@ -531,7 +652,7 @@ def main() -> int:
         records_by_year=records_by_year,
         output_dir=output_dir,
         years=years,
-        validate_conllu=SKIP_UDPIPE,
+        validate_conllu=WRITE_CONLLU,
     )
 
 
@@ -540,10 +661,10 @@ def main() -> int:
     print(f"UDPipe model: {DEFAULT_UDPIPE_MODEL}")
     print(f"TXT output: {txt_dir}")
     print(f"Metadata: {metadata_dir / 'sentence_index.csv'}")
-    if SKIP_UDPIPE:
-        print("CoNLL-U output skipped (--skip-udpipe).")
-    else:
+    if WRITE_CONLLU:
         print(f"CoNLL-U output: {conllu_dir}")
+    else:
+        print("CoNLL-U output skipped (WRITE_CONLLU = False).")
 
     for warning in warnings:
         print(f"WARNING: {warning}", file=sys.stderr)
