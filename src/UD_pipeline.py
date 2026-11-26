@@ -58,7 +58,7 @@ class SentenceRecord:
     question_id: str
     sentence_index: int
     sent_id: str
-    segmen: str
+    segment: str
     text_raw: str
     text_clean: str
 
