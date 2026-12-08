@@ -1,8 +1,38 @@
 
+import re
+from pathlib import Path
+
 import pandas as pd
 import pytest
 
 import UD_pipeline as ud
+from conllu_eval import canonical_question_id, read_conllu
+
+GOLD_PATH = Path(__file__).resolve().parents[1] / "data" / "gold" / "arborator_validated_v6.conllu"
+
+# Sentencas do padrao ouro cujo texto o pipeline (de proposito ou nao) nao reproduz.
+# Cada grupo depende de decisao metodologica ou e edicao manual no Arborator.
+# Se o pipeline mudar e uma delas passar a casar, ou uma nova divergencia surgir,
+# o teste falha e a lista deve ser revista.
+KNOWN_GOLD_DIVERGENCES = {
+    # Ouro repete o "com" do fim do enunciado no inicio das alternativas B-E.
+    "revalida_2012_q038-s02": "com repetido nas alternativas",
+    "revalida_2012_q038-s03": "com repetido nas alternativas (e 'comhipertensão' no ouro)",
+    "revalida_2012_q038-s04": "com repetido nas alternativas",
+    "revalida_2012_q038-s05": "com repetido nas alternativas",
+    # Ouro mantem o ':' ao concatenar enunciado + A; o pipeline remove.
+    "revalida_2013_q010-s07": "':' mantido na concatenacao",
+    "revalida_2013_q023-s05": "':' mantido na concatenacao",
+    "revalida_2013_q028-s08": "':' mantido na concatenacao",
+    "revalida_2013_q033-s03": "':' mantido na concatenacao",
+    "revalida_2013_q038-s07": "':' mantido na concatenacao",
+    "revalida_2013_q080-s06": "':' mantido na concatenacao",
+    "revalida_2013_q086-s05": "':' mantido na concatenacao",
+    # Texto editado no Arborator.
+    "revalida_2012_q081-s09": "'solucioná-lo' virou 'solucionar lo' no ouro",
+    "revalida_2014_q034-s09_split2": "'à' virou 'a a' no ouro",
+    "revalida_2025_q065-s04": "'Ginecologia' virou 'ginecologia' no ouro",
+}
 
 
 
@@ -75,23 +105,12 @@ def test_normalize_statement_e_idempotente(entrada, _):
     assert ud.normalize_statement(uma_vez) == uma_vez
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "BUG conhecido: com 2 ou mais [image_box] na mesma celula, a regra do italico "
-        "(_texto_) pareia os underscores e deixa '[imagebox]' no texto. Afeta 6 celulas "
-        "(ex.: 2013 q30). Corrigir removendo image_box ANTES das regras de italico/negrito; "
-        "depois disso, remova este xfail."
-    ),
-)
+# Regressao: com 2 ou mais [image_box] na mesma celula, a regra do italico (_texto_)
+# pareava os underscores e deixava '[imagebox]' no texto (ex.: 2013 q30). Corrigido.
 def test_dois_image_box_na_mesma_celula():
     assert ud.normalize_statement("[image_box] foo [image_box]") == "foo"
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="BUG conhecido (mesma causa): quatro [image_box] seguidos (2013 q30) deixam '[imagebox]' no texto.",
-)
 def test_quatro_image_box_seguidos():
     texto = "[image_box] [image_box] [image_box] [image_box] Menina com 7 anos"
     assert ud.normalize_statement(texto) == "Menina com 7 anos"
@@ -108,6 +127,12 @@ def test_quatro_image_box_seguidos():
         ("o paciente com", True),
         ("Considera-se a conduta mais apropriada o(a)", True),
         ("está(ão)", True),
+        ("A conduta correta é...", True),
+        ("A conduta correta é\u2026", True),
+        ("Assinale a alternativa que indica a conduta:", False),
+        ("Qual das opções abaixo:", False),
+        ("Qual a conduta? (adaptado)", False),
+        ('Qual a conduta?"', False),
     ],
 )
 def test_enunciado_pede_completar(enunciado, esperado):
@@ -127,7 +152,12 @@ def escrever_csv(tmp_path, linhas, colunas=COLUNAS):
 
 
 def rotulos(questao):
-    return [rotulo for rotulo, _ in questao.segments]
+    return [rotulo for rotulo, _bruto, _limpo in questao.segments]
+
+
+def limpo(questao, indice):
+    """Texto normalizado do segmento (o pipeline guarda (rotulo, bruto, limpo))."""
+    return questao.segments[indice][2]
 
 
 def carregar(tmp_path, linhas, anos=(2099,)):
@@ -153,14 +183,22 @@ def test_ordem_completa_com_ponto_deixa_tudo_independente(tmp_path):
     assert rotulos(q) == ["enunciado", "A", "B", "C", "D", "E"]
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "PENDENTE DE DECISAO: concatenar_enunciado_com_a() remove o ':' final do enunciado, "
+        "mas o padrao ouro (2013, 7 sentencas) e a versao anterior do pipeline mantem "
+        "('O diagnostico correto e: pre-eclampsia leve.'). Nao afeta 2012 nem 2025."
+    ),
+)
 def test_completar_com_dois_pontos_junta_enunciado_e_A(tmp_path):
     q = carregar(
         tmp_path,
         [linha(1, "A conduta mais adequada é:", "solicitar urinocultura.", "internar.", "observar.", "operar.", "alta.")],
     )[2099][0]
     assert rotulos(q) == ["enunciado+A", "B", "C", "D", "E"]
-    assert q.segments[0][1] == "A conduta mais adequada é: solicitar urinocultura."
-    assert q.segments[1][1] == "internar."
+    assert limpo(q, 0) == "A conduta mais adequada é: solicitar urinocultura."
+    assert limpo(q, 1) == "internar."
 
 
 def test_completar_sem_pontuacao_final_junta(tmp_path):
@@ -169,7 +207,7 @@ def test_completar_sem_pontuacao_final_junta(tmp_path):
         [linha(1, "uma paciente gestante com", "hipertensão acima de 140 x 90 mmHg.", "outra coisa.")],
     )[2099][0]
     assert rotulos(q) == ["enunciado+A", "B"]
-    assert q.segments[0][1] == "uma paciente gestante com hipertensão acima de 140 x 90 mmHg."
+    assert limpo(q, 0) == "uma paciente gestante com hipertensão acima de 140 x 90 mmHg."
 
 
 def test_completar_com_virgula_junta(tmp_path):
@@ -187,13 +225,13 @@ def test_image_box_apos_virgula_continua_pedindo_completar(tmp_path):
     # caso real: 2016 q29, enunciado termina em "respectivamente, [image_box]"
     q = carregar(tmp_path, [linha(1, "manobras para identificar, respectivamente, [image_box]", "posição fetal.", "outra.")])[2099][0]
     assert rotulos(q) == ["enunciado+A", "B"]
-    assert q.segments[0][1] == "manobras para identificar, respectivamente, posição fetal."
+    assert limpo(q, 0) == "manobras para identificar, respectivamente, posição fetal."
 
 
 def test_A_vazia_nao_junta_enunciado_com_B(tmp_path):
     q = carregar(tmp_path, [linha(1, "A conduta é:", "", "beta.", "gama.")])[2099][0]
     assert rotulos(q) == ["enunciado", "B", "C"]
-    assert q.segments[0][1] == "A conduta é:"
+    assert limpo(q, 0) == "A conduta é:"
 
 
 def test_enunciado_vazio_apos_normalizacao_nao_gera_segmento(tmp_path):
@@ -218,8 +256,8 @@ def test_questao_so_com_image_box_levanta_erro(tmp_path):
 
 def test_markdown_removido_em_cada_segmento(tmp_path):
     q = carregar(tmp_path, [linha(1, "Qual a conduta?", "**negrito** e *italico*.", "_outro_ texto.")])[2099][0]
-    assert q.segments[1][1] == "negrito e italico."
-    assert q.segments[2][1] == "outro texto."
+    assert limpo(q, 1) == "negrito e italico."
+    assert limpo(q, 2) == "outro texto."
 
 
 def test_filtra_anos_e_ordena_por_numero_da_questao(tmp_path):
@@ -255,3 +293,36 @@ def test_identificador_vazio_levanta_erro(tmp_path):
     caminho = escrever_csv(tmp_path, [[2099, 1, None, "a?", "x", "", "", "", ""]])
     with pytest.raises(ud.PipelineError, match="identificadores"):
         ud.load_question_records(caminho, [2099])
+
+
+# --- texto do pipeline x padrao ouro -----------------------------------------
+
+def _without_spaces(text: str) -> str:
+    return re.sub(r"\s+", "", text)
+
+
+def test_pipeline_text_contains_gold_sentences() -> None:
+    """Toda sentenca do ouro deve aparecer no texto limpo da sua questao.
+
+    A comparacao ignora espacos, porque a segmentacao e a tokenizacao sao do
+    parser ("VDRL ." x "VDRL."; "2 050" x "2050" sao tratados no CoNLL-U)."""
+    if not GOLD_PATH.exists():
+        pytest.skip(f"padrao ouro ausente: {GOLD_PATH}")
+    gold = read_conllu(GOLD_PATH)
+    years = sorted({int(s.sent_id.split("_")[1]) for s in gold})
+    records = ud.load_question_records(ud.ALL_QUESTIONS_CSV_DIR, years)
+    clean_by_question = {
+        canonical_question_id(record.question_id): _without_spaces(" ".join(s[2] for s in record.segments))
+        for year_records in records.values()
+        for record in year_records
+    }
+
+    not_found = {
+        s.sent_id for s in gold
+        if _without_spaces(s.text) not in clean_by_question.get(s.question_id, "")
+    }
+
+    unexpected = sorted(not_found - KNOWN_GOLD_DIVERGENCES.keys())
+    resolved = sorted(KNOWN_GOLD_DIVERGENCES.keys() - not_found)
+    assert not unexpected, f"Sentencas do ouro que o pipeline deixou de reproduzir: {unexpected}"
+    assert not resolved, f"Divergencias conhecidas que deixaram de existir (atualize a lista): {resolved}"

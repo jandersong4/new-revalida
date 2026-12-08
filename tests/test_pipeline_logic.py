@@ -31,8 +31,10 @@ def escrever_conllu(caminho, *blocos):
 
 
 def questao(segmentos, question_id="q1"):
+    """segmentos: (rotulo, texto). O pipeline guarda (rotulo, bruto, limpo); aqui bruto == limpo."""
     return ud.QuestionRecord(
-        year=2099, question_number=1, question_id=question_id, statement_raw="", segments=segmentos
+        year=2099, question_number=1, question_id=question_id, statement_raw="",
+        segments=[(rotulo, texto, texto) for rotulo, texto in segmentos],
     )
 
 
@@ -77,7 +79,10 @@ def test_sent_id_continua_quando_um_segmento_gera_varias_sentencas(monkeypatch):
     monkeypatch.setattr(ud.time, "sleep", lambda s: None)
     registros = processar(questao([("enunciado", "seg1"), ("A", "seg2")], question_id="q9"))
     assert [r.sent_id for _, r in registros] == ["q9-s01", "q9-s02", "q9-s03"]
-    assert [r.text_raw for _, r in registros] == ["primeira", "segunda", "terceira"]
+    # text_clean = texto da sentenca devolvido pelo UDPipe; text_raw = segmento bruto de origem
+    assert [r.text_clean for _, r in registros] == ["primeira", "segunda", "terceira"]
+    assert [r.text_raw for _, r in registros] == ["seg1", "seg1", "seg2"]
+    assert [r.segment for _, r in registros] == ["enunciado", "enunciado", "A"]
 
 
 def test_pausa_so_entre_segmentos(espia):
@@ -128,21 +133,22 @@ def test_rewrite_troca_sent_id_remove_metadados_e_extrai_texto():
         "# text = Olá mundo\n"
         "1\tOlá\tolá\tINTJ\t_\t_\t0\troot\t_\t_"
     )
-    reescrito, texto = ud.rewrite_conllu_block(original, "q7-s03")
+    reescrito, texto = ud.rewrite_conllu_block(original, "q7-s03", "enunciado+A")
     assert texto == "Olá mundo"
     assert "# sent_id = q7-s03" in reescrito
+    assert "# segment = enunciado+A" in reescrito
     assert "# sent_id = 1" not in reescrito
     assert "generator" not in reescrito and "udpipe_model" not in reescrito
 
 
 def test_rewrite_insere_sent_id_quando_ausente():
-    reescrito, _ = ud.rewrite_conllu_block("# text = Olá\n1\tOlá\tolá\tINTJ\t_\t_\t0\troot\t_\t_", "q1-s01")
-    assert reescrito.splitlines()[0] == "# sent_id = q1-s01"
+    reescrito, _ = ud.rewrite_conllu_block("# text = Olá\n1\tOlá\tolá\tINTJ\t_\t_\t0\troot\t_\t_", "q1-s01", "B")
+    assert reescrito.splitlines()[:2] == ["# sent_id = q1-s01", "# segment = B"]
 
 
 def test_rewrite_sem_texto_levanta_erro():
     with pytest.raises(ud.PipelineError, match="without '# text'"):
-        ud.rewrite_conllu_block("# sent_id = 1\n1\tOlá\tolá\tINTJ\t_\t_\t0\troot\t_\t_", "q1-s01")
+        ud.rewrite_conllu_block("# sent_id = 1\n1\tOlá\tolá\tINTJ\t_\t_\t0\troot\t_\t_", "q1-s01", "A")
 
 
 def test_conllu_valido_retorna_os_sent_ids(tmp_path):
@@ -191,7 +197,7 @@ def test_conllu_com_sent_id_duplicado(tmp_path):
 def registro_frase(sent_id, texto="uma frase", indice=1, ano=2099):
     return ud.SentenceRecord(
         year=ano, question_number=1, question_id="q1", sentence_index=indice,
-        sent_id=sent_id, text_raw=texto, text_clean=texto,
+        sent_id=sent_id, segment="enunciado", text_raw=texto, text_clean=texto,
     )
 
 
@@ -203,7 +209,7 @@ def test_write_metadata_grava_cabecalho_e_linhas(tmp_path):
     assert [l["sent_id"] for l in linhas] == ["q1-s01", "q1-s02"]
     assert linhas[1]["text_clean"] == "segunda, com vírgula"
     assert set(linhas[0]) == {
-        "year", "question_number", "question_id", "sentence_index", "sent_id", "text_raw", "text_clean"
+        "year", "question_number", "question_id", "sentence_index", "sent_id", "segment", "text_raw", "text_clean"
     }
 
 
@@ -254,12 +260,19 @@ def test_validate_outputs_sent_id_duplicado(tmp_path):
         ud.validate_outputs(registros, tmp_path, (2099,), validate_conllu=False)
 
 
-def test_validate_outputs_acusa_arquivo_antigo_na_pasta(tmp_path):
-    """Documenta o comportamento: arquivos de rodadas anteriores na mesma pasta reprovam a validação."""
+def test_validate_outputs_ignora_arquivo_antigo_de_outro_ano(tmp_path):
+    """Regressao: rodar --years 2012 2025 numa pasta com os 13 anos de uma rodada
+    anterior reprovava a validacao, depois de todo o processamento ja feito."""
     registros = preparar_saida(tmp_path)
     (tmp_path / "frases_txt" / "Frases_prova_2011.txt").write_text("velha\n", encoding="utf-8")
-    with pytest.raises(ud.PipelineError, match="expected 1"):
-        ud.validate_outputs(registros, tmp_path, (2099,), validate_conllu=False)
+    assert ud.validate_outputs(registros, tmp_path, (2099,), validate_conllu=False) == []
+
+
+def test_validate_outputs_acusa_ano_pedido_sem_arquivo(tmp_path):
+    registros = preparar_saida(tmp_path)
+    registros[2098] = []
+    with pytest.raises(ud.PipelineError, match="Missing txt output"):
+        ud.validate_outputs(registros, tmp_path, (2099, 2098), validate_conllu=False)
 
 
 
@@ -273,7 +286,10 @@ def test_pipeline_grava_saidas_na_ordem_das_questoes(tmp_path, monkeypatch):
 
     monkeypatch.setattr(ud, "call_udpipe_online", chamada)
     questoes = [
-        ud.QuestionRecord(2099, n, f"q{n}", "", [("enunciado", f"{nome} questao"), ("A", f"{nome} alternativa")])
+        ud.QuestionRecord(2099, n, f"q{n}", "", [
+            ("enunciado", f"{nome} questao", f"{nome} questao"),
+            ("A", f"{nome} alternativa", f"{nome} alternativa"),
+        ])
         for n, nome in [(1, "primeira"), (2, "segunda"), (3, "terceira")]
     ]
     registros = ud.run_udpipe_pipeline(
