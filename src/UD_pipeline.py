@@ -565,8 +565,8 @@ def validate_outputs(
     txt_dir = output_dir / "frases_txt"
     conllu_dir = output_dir / "conllu"
 
-    expected_file_count(txt_dir, "Frases_prova_*.txt", len(years))
-
+    #a pasta pode conter arquivos de execucoes anteriores (outros anos);
+    #por isso validamos so os anos pedidos, e nao a quantidade total de arquivos
     all_sent_ids: set[str] = set()
     for year in years:
         txt_path = txt_dir / f"Frases_prova_{year}.txt"
@@ -584,7 +584,6 @@ def validate_outputs(
             all_sent_ids.add(record.sent_id)
 
     if validate_conllu:
-        expected_file_count(conllu_dir, "Frases_prova_*.conllu", len(years))
         conllu_sent_ids: set[str] = set()
         for year in years:
             conllu_path = conllu_dir / f"Frases_prova_{year}.conllu"
